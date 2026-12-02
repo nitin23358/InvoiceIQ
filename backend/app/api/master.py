@@ -57,7 +57,7 @@ def demo_accounts():
         return []
     from ..bootstrap import DEMO_USERS
 
-    return [{"email": e, "name": n, "role": r, "password": p} for e, n, r, p in DEMO_USERS]
+    return [{"email": e, "name": n, "role": r, "password": p} for e, n, r, p in DEMO_USERS if not (r == "admin" and s.admin_password)]
 
 
 # ----------------------------------------------------------------------------- purchase orders

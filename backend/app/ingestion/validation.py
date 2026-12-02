@@ -9,7 +9,7 @@ from PIL import Image
 
 from ..config import get_settings
 
-Image.MAX_IMAGE_PIXELS = 60_000_000  # decompression-bomb guard
+Image.MAX_IMAGE_PIXELS = get_settings().max_image_megapixels * 500_000  # decompression-bomb guard (Pillow refuses at twice this value)
 
 ALLOWED = {"application/pdf", "image/png", "image/jpeg"}
 

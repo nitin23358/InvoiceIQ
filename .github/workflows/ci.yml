@@ -21,3 +21,23 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: cd frontend && npm install --no-audit --no-fund && npm run build
+
+  # The production image under the limits of a free Render instance: 512 MB memory (no swap) and 0.1 CPU
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t invoiceiq .
+      - run: |
+          docker run -d --name app --memory 512m --memory-swap 512m --cpus 0.1 -p 10000:10000 \
+            -e PORT=10000 -e JWT_SECRET=ci-only-secret-ci-only-secret-123456 -e ADMIN_PASSWORD=ci-only-admin-password \
+            -e LOGIN_RATE_PER_MINUTE=30 -e MAX_UPLOAD_MB=10 invoiceiq
+          python3 scripts/deploy_check.py http://127.0.0.1:10000 --admin-password ci-only-admin-password
+      - if: always()
+        run: |
+          docker stats --no-stream app
+          CG=$(docker inspect -f '{{.Id}}' app); cat /sys/fs/cgroup/system.slice/docker-$CG.scope/memory.peak || true
+          cat /sys/fs/cgroup/system.slice/docker-$CG.scope/memory.events || true
+          docker inspect -f 'oom={{.State.OOMKilled}} running={{.State.Running}} restarts={{.RestartCount}}' app
+          docker logs app 2>&1 | grep -v '"request"' | tail -30
+          test "$(docker inspect -f '{{.State.OOMKilled}}{{.State.Running}}' app)" = falsetrue

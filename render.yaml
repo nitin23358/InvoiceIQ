@@ -1,0 +1,23 @@
+# Render Blueprint: one free Docker web service that serves both the API and the web app.
+# Dashboard steps and the meaning of each value: docs/DEPLOYMENT.md
+services:
+  - type: web
+    name: invoiceiq
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free              # 512 MB RAM, 0.1 CPU, no persistent disk
+    region: singapore
+    branch: main
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_ENV
+        value: demo
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD   # private admin login for the owner; hidden from the public sign-in page
+        generateValue: true
+      - key: LOGIN_RATE_PER_MINUTE   # visitors share the proxy's address
+        value: "30"
+      - key: MAX_UPLOAD_MB
+        value: "10"

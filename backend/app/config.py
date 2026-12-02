@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     max_upload_mb: int = 15
     max_pages: int = 30
     ocr_dpi: int = 200
+    max_image_megapixels: int = 120
+    # Small servers (e.g. 512 MB RAM): 0 keeps the OCR engine's own defaults; the Docker image sets both.
+    ocr_threads: int = 0
+    ocr_det_max_side: int = 0  # text *detection* runs on a page shrunk to this many pixels; reading uses full resolution
 
     # --- worker ---
     worker_in_process: bool = True
@@ -78,6 +82,8 @@ class Settings(BaseSettings):
     # --- demo ---
     demo_tools_enabled: bool = True
     admin_email: str | None = None  # production bootstrap admin (no demo users in production)
+    # production: password of that admin. Elsewhere: replaces the published demo admin password and hides that account
+    # from the sign-in page, so visitors of a public demo cannot reset data or change rules.
     admin_password: str | None = None
 
     @property

@@ -22,6 +22,9 @@ COPY --from=web /web/dist frontend/dist
 RUN python data/generate_dataset.py && mkdir -p backend/data && chown -R app:app /app
 USER app
 WORKDIR /app/backend
+# Defaults that keep the whole app, including OCR, inside 512 MB of memory. Every value can be overridden.
+ENV APP_ENV=demo CORS_ORIGINS= WORKER_THREADS=1 OCR_THREADS=1 OCR_DET_MAX_SIDE=1280 MAX_IMAGE_MEGAPIXELS=25     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MALLOC_ARENA_MAX=2
+# Hosts such as Render set PORT; 8000 is the local default
 EXPOSE 8000
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health')" || exit 1
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--timeout-graceful-shutdown", "25"]
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD python -c "import os,urllib.request;urllib.request.urlopen('http://127.0.0.1:'+os.environ.get('PORT','8000')+'/api/health')" || exit 1
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --timeout-graceful-shutdown 8"]

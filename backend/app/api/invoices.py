@@ -19,6 +19,7 @@ from ..engine.controls import lock_invoice, recheck
 from ..engine.decision import commit_po, load_rule_set, release_po
 from ..engine.rules import financial_corrections
 from ..extraction.parsing import norm_invoice_number
+from ..extraction.text import render_page
 from ..ingestion.intake import create_invoice, enqueue_run
 from ..ingestion.validation import UploadRejected
 from ..models import (
@@ -250,7 +251,7 @@ def get_page_image(invoice_id: int, page: int, user=Depends(require("read")), db
         pdf = fitz.open(stream=data, filetype="pdf")
         if pdf.needs_pass or page < 1 or page > pdf.page_count:
             raise HTTPException(404, "Page not available")
-        png = pdf[page - 1].get_pixmap(dpi=110).tobytes("png")
+        png = render_page(pdf[page - 1], 110).tobytes("png")
     except HTTPException:
         raise
     except Exception:

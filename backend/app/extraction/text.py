@@ -176,7 +176,14 @@ def _get_ocr():
         try:
             from rapidocr import RapidOCR
 
-            _ocr_engine = RapidOCR()
+            s = get_settings()
+            params: dict = {}
+            if s.ocr_threads:
+                params |= {"EngineConfig.onnxruntime.intra_op_num_threads": s.ocr_threads,
+                           "EngineConfig.onnxruntime.inter_op_num_threads": s.ocr_threads}
+            if s.ocr_det_max_side:
+                params |= {"Det.limit_type": "max", "Det.limit_side_len": s.ocr_det_max_side}
+            _ocr_engine = RapidOCR(params=params or None)
             logging.getLogger("RapidOCR").setLevel(logging.WARNING)
         except Exception as exc:  # pragma: no cover - environment specific
             raise OCRUnavailableError(f"OCR engine could not be loaded: {exc}") from exc
@@ -288,6 +295,15 @@ def _open_pdf(data: bytes):
     return doc
 
 
+MAX_RENDER_SIDE = 2400  # pixels; A4 at 200 dpi is 2339, and the OCR engine shrinks pages to 2000 anyway
+
+
+def render_page(page, dpi: int):
+    """Render a PDF page; oversized pages get a lower resolution instead of exhausting the server's memory."""
+    longest = max(page.rect.width, page.rect.height, 1)
+    return page.get_pixmap(dpi=max(1, min(dpi, int(MAX_RENDER_SIDE * 72 / longest))))
+
+
 def pdf_native_pass(data: bytes) -> tuple[list[Row], list[PageInfo], list[int]]:
     """Read the embedded text layer. Returns rows, page info and the pages that need OCR."""
     doc = _open_pdf(data)
@@ -324,7 +340,7 @@ def pdf_ocr_pass(data: bytes, page_numbers: list[int]) -> tuple[list[Row], list[
     rows: list[Row] = []
     pages: list[PageInfo] = []
     for page_no in page_numbers:
-        pix = doc[page_no - 1].get_pixmap(dpi=s.ocr_dpi)
+        pix = render_page(doc[page_no - 1], s.ocr_dpi)
         r, info = _ocr_one(Image.open(io.BytesIO(pix.tobytes("png"))), page_no)
         rows.extend(r)
         pages.append(info)

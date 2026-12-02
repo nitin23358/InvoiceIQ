@@ -39,7 +39,7 @@ from .models import (
     WorkflowEvent,
 )
 from .seed_data import PURCHASE_ORDERS, VENDORS, po_total
-from .security import hash_password
+from .security import hash_password, verify_password
 
 DEMO_USERS = [
     ("admin@invoiceiq.demo", "Asha Rao (Admin)", "admin", "Admin@123"),
@@ -64,9 +64,21 @@ def init_db(seed: bool = True) -> None:
                 else:  # demo accounts with published passwords only outside production
                     for email, name, role, pw in DEMO_USERS:
                         db.add(User(email=email, name=name, role=role, password_hash=hash_password(pw)))
+            db.flush()
+            protect_demo_admin(db)
             if db.scalar(select(func.count(RuleSet.id))) == 0:
                 db.add(RuleSet(version=1, config=DEFAULT_CONFIG, active=True, note="Initial rule set"))
             db.commit()
+
+
+def protect_demo_admin(db: Session) -> None:
+    """Public demo: the private ADMIN_PASSWORD replaces the published one (also in an existing database)."""
+    s = get_settings()
+    if s.app_env == "production" or not s.admin_password:
+        return
+    u = db.scalars(select(User).where(User.email == DEMO_USERS[0][0])).first()
+    if u and not verify_password(s.admin_password, u.password_hash):
+        u.password_hash = hash_password(s.admin_password)
 
 
 def seed_master_data(db: Session) -> None:
