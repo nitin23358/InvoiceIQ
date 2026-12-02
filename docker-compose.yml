@@ -1,0 +1,16 @@
+services:
+  invoiceiq:
+    build: .
+    image: invoiceiq:latest
+    ports: ["8000:8000"]
+    env_file: [.env]
+    environment:
+      CORS_ORIGINS: http://localhost:8000
+    volumes:
+      - invoiceiq-data:/app/backend/data   # SQLite database + document storage
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 2g }
+volumes:
+  invoiceiq-data:

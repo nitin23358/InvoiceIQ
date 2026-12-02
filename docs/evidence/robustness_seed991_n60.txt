@@ -1,0 +1,15 @@
+Randomised robustness set: n=60, seed=991
+  invoice_number  56/60 (93%)   native 34/34   scanned 22/26
+  invoice_date    59/60 (98%)   native 34/34   scanned 25/26
+  po_number       60/60 (100%)   native 34/34   scanned 26/26
+  subtotal        60/60 (100%)   native 34/34   scanned 26/26
+  tax_amount      59/60 (98%)   native 34/34   scanned 25/26
+  total_amount    60/60 (100%)   native 34/34   scanned 26/26
+  vendor_name     60/60 (100%)   native 34/34   scanned 26/26
+  all fields correct: native 34/34, scanned 21/26
+   miss: {'doc': 8, 'kind': 'scanned', 'field': 'invoice_number', 'expected': '004-2517-A', 'got': None}
+   miss: {'doc': 11, 'kind': 'scanned', 'field': 'tax_amount', 'expected': '3042.00', 'got': '2.00'}
+   miss: {'doc': 24, 'kind': 'scanned', 'field': 'invoice_number', 'expected': '004-2219-A', 'got': None}
+   miss: {'doc': 24, 'kind': 'scanned', 'field': 'invoice_date', 'expected': '2026-11-06', 'got': None}
+   miss: {'doc': 27, 'kind': 'scanned', 'field': 'invoice_number', 'expected': '003-6903/26', 'got': None}
+   miss: {'doc': 42, 'kind': 'scanned', 'field': 'invoice_number', 'expected': '003-2950-A', 'got': None}

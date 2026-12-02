@@ -1,0 +1,9 @@
+Randomised robustness set: n=40, seed=7
+  invoice_number  40/40 (100%)   native 28/28   scanned 12/12
+  invoice_date    40/40 (100%)   native 28/28   scanned 12/12
+  po_number       40/40 (100%)   native 28/28   scanned 12/12
+  subtotal        40/40 (100%)   native 28/28   scanned 12/12
+  tax_amount      40/40 (100%)   native 28/28   scanned 12/12
+  total_amount    40/40 (100%)   native 28/28   scanned 12/12
+  vendor_name     40/40 (100%)   native 28/28   scanned 12/12
+  all fields correct: native 28/28, scanned 12/12

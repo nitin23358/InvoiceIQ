@@ -1,0 +1,13 @@
+seed 1: 250 invoices, 4 workers, 27s
+injected errors: 127 + 7 duplicates   caught by type: {'bank': 9, 'tax_rate': 19, 'other_vendors_po': 19, 'wrong_item': 8, 'freight': 13, 'over_balance': 18, 'total_up': 13, 'price': 17, 'quantity': 11}
+UNSAFE APPROVALS: 0   UNNECESSARY HOLDS: 0/116   LEDGER VIOLATIONS: 0
+seed 2: 250 invoices, 4 workers, 27s
+injected errors: 102 + 19 duplicates   caught by type: {'quantity': 12, 'tax_rate': 7, 'price': 16, 'total_up': 14, 'wrong_item': 11, 'freight': 15, 'other_vendors_po': 9, 'bank': 11, 'over_balance': 7}
+UNSAFE APPROVALS: 0   UNNECESSARY HOLDS: 1/129   LEDGER VIOLATIONS: 0
+  hold: (223, None, 'holdout', 'REVIEW_REQUIRED', ['DUP_NEAR'], 'Needs review: Possible duplicate or revision of IQ-000033 (api, status APPROVED): same amount (INR 383.50); dated 3 day(s) apart; same PO. A reviewer must confirm whether')
+seed 3: 250 invoices, 4 workers, 26s
+injected errors: 124 + 12 duplicates   caught by type: {'other_vendors_po': 14, 'price': 11, 'total_up': 14, 'over_balance': 16, 'bank': 15, 'freight': 8, 'wrong_item': 16, 'tax_rate': 18, 'quantity': 12}
+UNSAFE APPROVALS: 0   UNNECESSARY HOLDS: 0/114   LEDGER VIOLATIONS: 0
+seed 4: 250 invoices, 4 workers, 27s
+injected errors: 105 + 10 duplicates   caught by type: {'bank': 17, 'price': 7, 'quantity': 14, 'wrong_item': 8, 'over_balance': 10, 'other_vendors_po': 11, 'total_up': 14, 'freight': 11, 'tax_rate': 13}
+UNSAFE APPROVALS: 0   UNNECESSARY HOLDS: 0/135   LEDGER VIOLATIONS: 0

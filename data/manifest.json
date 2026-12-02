@@ -1,0 +1,1562 @@
+{
+  "generated_at": "2026-12-01",
+  "generator": "data/generate_dataset.py",
+  "documents": [
+    {
+      "seq": 1,
+      "id": "01_happy_sharma_office",
+      "file": "invoices/01_happy_sharma_office.pdf",
+      "title": "Happy path: itemised GST invoice fully matching PO-2026-0101",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": "happy",
+      "demo": true,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0101",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "SOS/26-27/0457",
+          "invoice_date": "2026-11-18",
+          "po_number": "PO-2026-0101",
+          "currency": "INR",
+          "subtotal": "53300.00",
+          "tax_amount": "9594.00",
+          "total_amount": "62894.00",
+          "line_count": 3
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "id": "02_technova_amc_email",
+      "file": "invoices/02_technova_amc_email.pdf",
+      "title": "TechNova AMC invoice received by email (original)",
+      "channel": "email",
+      "email": "E1",
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": "duplicate",
+      "demo": true,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0104",
+        "fields": {
+          "vendor_code": "V002",
+          "vendor_name": "TechNova Solutions Pvt. Ltd.",
+          "invoice_number": "TN/2026/1187",
+          "invoice_date": "2026-11-05",
+          "po_number": "PO-2026-0104",
+          "currency": "INR",
+          "subtotal": "120000.00",
+          "tax_amount": "21600.00",
+          "total_amount": "141600.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "id": "03_technova_amc_duplicate_upload",
+      "file": "invoices/03_technova_amc_duplicate_upload.pdf",
+      "title": "Same TechNova invoice re-sent as a differently formatted PDF via upload",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": "duplicate",
+      "demo": true,
+      "expected": {
+        "decision": "REJECTED",
+        "rules": [
+          "DUP_BUSINESS"
+        ],
+        "fields": {
+          "vendor_code": "V002",
+          "vendor_name": "TechNova Solutions Pvt. Ltd.",
+          "invoice_number": "TN-2026-1187",
+          "invoice_date": "2026-11-05",
+          "po_number": "PO-2026-0104",
+          "currency": "INR",
+          "subtotal": "120000.00",
+          "tax_amount": "21600.00",
+          "total_amount": "141600.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "id": "04_precision_cnc_partial_1",
+      "file": "invoices/04_precision_cnc_partial_1.pdf",
+      "title": "Partial invoice #1 on blanket PO-2026-0115 (240 of 400 hours)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": "cumulative",
+      "demo": true,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0115",
+        "fields": {
+          "vendor_code": "V005",
+          "vendor_name": "Precision Components India Pvt. Ltd.",
+          "invoice_number": "PCI/INV/2611",
+          "invoice_date": "2026-11-03",
+          "po_number": "PO-2026-0115",
+          "currency": "INR",
+          "subtotal": "51000.00",
+          "tax_amount": "9180.00",
+          "total_amount": "60180.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "id": "05_precision_cnc_partial_2_exceeds",
+      "file": "invoices/05_precision_cnc_partial_2_exceeds.pdf",
+      "title": "Partial invoice #2 - individually valid, cumulatively exceeds PO authorisation",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": "cumulative",
+      "demo": true,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "PO_BALANCE"
+        ],
+        "po": "PO-2026-0115",
+        "fields": {
+          "vendor_code": "V005",
+          "vendor_name": "Precision Components India Pvt. Ltd.",
+          "invoice_number": "PCI/INV/2648",
+          "invoice_date": "2026-11-24",
+          "po_number": "PO-2026-0115",
+          "currency": "INR",
+          "subtotal": "40375.00",
+          "tax_amount": "7267.50",
+          "total_amount": "47642.50",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "id": "06_bluewave_no_po_ambiguous",
+      "file": "invoices/06_bluewave_no_po_ambiguous.pdf",
+      "title": "Freight invoice with no PO reference; two open freight POs are plausible",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": "ambiguous_po",
+      "demo": true,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "PO_REFERENCE"
+        ],
+        "fields": {
+          "vendor_code": "V003",
+          "vendor_name": "Bluewave Logistics LLP",
+          "invoice_number": "BWL/26/0912",
+          "invoice_date": "2026-11-20",
+          "po_number": null,
+          "currency": "INR",
+          "subtotal": "74500.00",
+          "tax_amount": "8940.00",
+          "total_amount": "83440.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "id": "07_metro_scanned_inconsistent",
+      "file": "invoices/07_metro_scanned_inconsistent.pdf",
+      "title": "Low-quality scan; printed total does not equal subtotal + tax (digit transposition)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": true,
+      "showcase": "scanned",
+      "demo": true,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "ARITH_TOTAL"
+        ],
+        "po": "PO-2026-0117",
+        "fields": {
+          "vendor_code": "V008",
+          "vendor_name": "Metro Electricals & Co.",
+          "invoice_number": "MEC/1187/26",
+          "invoice_date": "2026-11-12",
+          "po_number": "PO-2026-0117",
+          "currency": "INR",
+          "subtotal": "131000.00",
+          "tax_amount": "23580.00",
+          "total_amount": "154850.00",
+          "line_count": 2
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "id": "08_technova_laptops",
+      "file": "invoices/08_technova_laptops.pdf",
+      "title": "Laptops and docks fully matching PO-2026-0103",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0103",
+        "fields": {
+          "vendor_code": "V002",
+          "vendor_name": "TechNova Solutions Pvt. Ltd.",
+          "invoice_number": "TN/2026/1203",
+          "invoice_date": "2026-11-14",
+          "po_number": "PO-2026-0103",
+          "currency": "INR",
+          "subtotal": "407500.00",
+          "tax_amount": "73350.00",
+          "total_amount": "480850.00",
+          "line_count": 2
+        }
+      }
+    },
+    {
+      "seq": 9,
+      "id": "09_cloudpeak_usd",
+      "file": "invoices/09_cloudpeak_usd.pdf",
+      "title": "USD software licence invoice (US layout)",
+      "channel": "upload",
+      "email": null,
+      "template": "us",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0114",
+        "fields": {
+          "vendor_code": "V007",
+          "vendor_name": "CloudPeak Software Inc.",
+          "invoice_number": "CP-INV-20931",
+          "invoice_date": "2026-11-03",
+          "po_number": "PO-2026-0114",
+          "currency": "USD",
+          "subtotal": "12000.00",
+          "tax_amount": "0.00",
+          "total_amount": "12000.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "id": "10_greenleaf_month1",
+      "file": "invoices/10_greenleaf_month1.pdf",
+      "title": "Housekeeping month 1 of 3 (partial invoice)",
+      "channel": "upload",
+      "email": null,
+      "template": "bundled",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0108",
+        "fields": {
+          "vendor_code": "V004",
+          "vendor_name": "Greenleaf Facility Services",
+          "invoice_number": "GFS-2611-041",
+          "invoice_date": "2026-11-01",
+          "po_number": "PO-2026-0108",
+          "currency": "INR",
+          "subtotal": "85000.00",
+          "tax_amount": "15300.00",
+          "total_amount": "100300.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "id": "11_sharma_chairs_part1",
+      "file": "invoices/11_sharma_chairs_part1.pdf",
+      "title": "Chairs: first 6 of 12",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0102",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "SOS/26-27/0431",
+          "invoice_date": "2026-10-28",
+          "po_number": "PO-2026-0102",
+          "currency": "INR",
+          "subtotal": "51000.00",
+          "tax_amount": "9180.00",
+          "total_amount": "60180.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "id": "12_sharma_chairs_part2",
+      "file": "invoices/12_sharma_chairs_part2.pdf",
+      "title": "Chairs: remaining 6 of 12 (exactly exhausts PO)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0102",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "SOS/26-27/0466",
+          "invoice_date": "2026-11-21",
+          "po_number": "PO-2026-0102",
+          "currency": "INR",
+          "subtotal": "51000.00",
+          "tax_amount": "9180.00",
+          "total_amount": "60180.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "id": "13_apex_price_mismatch",
+      "file": "invoices/13_apex_price_mismatch.pdf",
+      "title": "Drill unit price 7,400 vs PO 6,800 (+8.8%, above 2% tolerance)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "LINE_PRICE"
+        ],
+        "po": "PO-2026-0112",
+        "fields": {
+          "vendor_code": "V006",
+          "vendor_name": "Apex Industrial Tools",
+          "invoice_number": "APX/26/7741",
+          "invoice_date": "2026-11-09",
+          "po_number": "PO-2026-0112",
+          "currency": "INR",
+          "subtotal": "136000.00",
+          "tax_amount": "24480.00",
+          "total_amount": "160480.00",
+          "line_count": 2
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "id": "14_apex_qty_mismatch",
+      "file": "invoices/14_apex_qty_mismatch.pdf",
+      "title": "30 tool kits invoiced against PO for 20",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "LINE_QTY"
+        ],
+        "po": "PO-2026-0113",
+        "fields": {
+          "vendor_code": "V006",
+          "vendor_name": "Apex Industrial Tools",
+          "invoice_number": "APX/26/7782",
+          "invoice_date": "2026-11-10",
+          "po_number": "PO-2026-0113",
+          "currency": "INR",
+          "subtotal": "88500.00",
+          "tax_amount": "15930.00",
+          "total_amount": "104430.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 15,
+      "id": "15_sunrise_missing_invoice_number",
+      "file": "invoices/15_sunrise_missing_invoice_number.pdf",
+      "title": "Invoice number missing",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "REQ_INVOICE_NUMBER"
+        ],
+        "po": "PO-2026-0119",
+        "fields": {
+          "vendor_code": "V009",
+          "vendor_name": "Sunrise Packaging Industries",
+          "invoice_number": null,
+          "invoice_date": "2026-11-06",
+          "po_number": "PO-2026-0119",
+          "currency": "INR",
+          "subtotal": "18500.00",
+          "tax_amount": "3330.00",
+          "total_amount": "21830.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "id": "16_orbit_missing_date",
+      "file": "invoices/16_orbit_missing_date.pdf",
+      "title": "Invoice date missing",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "REQ_INVOICE_DATE"
+        ],
+        "po": "PO-2026-0127",
+        "fields": {
+          "vendor_code": "V010",
+          "vendor_name": "Orbit Print Media",
+          "invoice_number": "OPM/2026/318",
+          "invoice_date": null,
+          "po_number": "PO-2026-0127",
+          "currency": "INR",
+          "subtotal": "7000.00",
+          "tax_amount": "1260.00",
+          "total_amount": "8260.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "id": "17_precision_invalid_date",
+      "file": "invoices/17_precision_invalid_date.pdf",
+      "title": "Impossible invoice date 31/02/2026",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "REQ_INVOICE_DATE"
+        ],
+        "po": "PO-2026-0110",
+        "fields": {
+          "vendor_code": "V005",
+          "vendor_name": "Precision Components India Pvt. Ltd.",
+          "invoice_number": "PCI/INV/2655",
+          "invoice_date": null,
+          "po_number": "PO-2026-0110",
+          "currency": "INR",
+          "subtotal": "4250.00",
+          "tax_amount": "765.00",
+          "total_amount": "5015.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "id": "18_unknown_vendor",
+      "file": "invoices/18_unknown_vendor.pdf",
+      "title": "Vendor not in vendor master",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "VENDOR_IDENTIFIED"
+        ],
+        "fields": {
+          "vendor_code": null,
+          "vendor_name": "Nimbus Traders",
+          "invoice_number": "NT/0098",
+          "invoice_date": "2026-11-15",
+          "po_number": null,
+          "currency": "INR",
+          "subtotal": "21000.00",
+          "tax_amount": "2520.00",
+          "total_amount": "23520.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 19,
+      "id": "19_vertex_pending_vendor",
+      "file": "invoices/19_vertex_pending_vendor.pdf",
+      "title": "Vendor onboarding not complete (status PENDING)",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "VENDOR_STATUS"
+        ],
+        "po": "PO-2026-0122",
+        "fields": {
+          "vendor_code": "V011",
+          "vendor_name": "Vertex Safety Equipment",
+          "invoice_number": "VSE-1102",
+          "invoice_date": "2026-11-11",
+          "po_number": "PO-2026-0122",
+          "currency": "INR",
+          "subtotal": "45000.00",
+          "tax_amount": "8100.00",
+          "total_amount": "53100.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "id": "20_delta_blocked_vendor",
+      "file": "invoices/20_delta_blocked_vendor.pdf",
+      "title": "Vendor is BLOCKED in vendor master",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REJECTED",
+        "rules": [
+          "VENDOR_STATUS"
+        ],
+        "po": "PO-2026-0123",
+        "fields": {
+          "vendor_code": "V012",
+          "vendor_name": "Delta Chemicals Ltd.",
+          "invoice_number": "DCL/26/554",
+          "invoice_date": "2026-11-08",
+          "po_number": "PO-2026-0123",
+          "currency": "INR",
+          "subtotal": "31000.00",
+          "tax_amount": "5580.00",
+          "total_amount": "36580.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "id": "21_sharma_closed_po",
+      "file": "invoices/21_sharma_closed_po.pdf",
+      "title": "Invoice against a CLOSED PO",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REJECTED",
+        "rules": [
+          "PO_STATUS"
+        ],
+        "po": "PO-2026-0124",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "SOS/26-27/0470",
+          "invoice_date": "2026-11-22",
+          "po_number": "PO-2026-0124",
+          "currency": "INR",
+          "subtotal": "5500.00",
+          "tax_amount": "990.00",
+          "total_amount": "6490.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 22,
+      "id": "22_greenleaf_expired_po",
+      "file": "invoices/22_greenleaf_expired_po.pdf",
+      "title": "Invoice dated after PO expiry",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "PO_EXPIRY"
+        ],
+        "po": "PO-2026-0125",
+        "fields": {
+          "vendor_code": "V004",
+          "vendor_name": "Greenleaf Facility Services",
+          "invoice_number": "GFS-2611-052",
+          "invoice_date": "2026-11-02",
+          "po_number": "PO-2026-0125",
+          "currency": "INR",
+          "subtotal": "22000.00",
+          "tax_amount": "3960.00",
+          "total_amount": "25960.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 23,
+      "id": "23_apex_vendor_mismatch",
+      "file": "invoices/23_apex_vendor_mismatch.pdf",
+      "title": "Apex invoice quotes a PO issued to TechNova",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "PO_VENDOR"
+        ],
+        "fields": {
+          "vendor_code": "V006",
+          "vendor_name": "Apex Industrial Tools",
+          "invoice_number": "APX/26/7790",
+          "invoice_date": "2026-11-16",
+          "po_number": "PO-2026-0126",
+          "currency": "INR",
+          "subtotal": "24800.00",
+          "tax_amount": "4464.00",
+          "total_amount": "29264.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 24,
+      "id": "24_cloudpeak_currency_mismatch",
+      "file": "invoices/24_cloudpeak_currency_mismatch.pdf",
+      "title": "INR invoice against USD purchase order",
+      "channel": "upload",
+      "email": null,
+      "template": "us",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "PO_CURRENCY"
+        ],
+        "po": "PO-2026-0116",
+        "fields": {
+          "vendor_code": "V007",
+          "vendor_name": "CloudPeak Software Inc.",
+          "invoice_number": "CP-INV-20977",
+          "invoice_date": "2026-11-19",
+          "po_number": "PO-2026-0116",
+          "currency": "INR",
+          "subtotal": "498000.00",
+          "tax_amount": "0.00",
+          "total_amount": "498000.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 25,
+      "id": "25_technova_incorrect_tax",
+      "file": "invoices/25_technova_incorrect_tax.pdf",
+      "title": "SGST line overstated by INR 2,000",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "ARITH_TAX"
+        ],
+        "po": "PO-2026-0126",
+        "fields": {
+          "vendor_code": "V002",
+          "vendor_name": "TechNova Solutions Pvt. Ltd.",
+          "invoice_number": "TN/2026/1219",
+          "invoice_date": "2026-11-17",
+          "po_number": "PO-2026-0126",
+          "currency": "INR",
+          "subtotal": "114000.00",
+          "tax_amount": "22520.00",
+          "total_amount": "136520.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 26,
+      "id": "26_sunrise_incorrect_total",
+      "file": "invoices/26_sunrise_incorrect_total.pdf",
+      "title": "Total does not equal subtotal + tax",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "ARITH_TOTAL"
+        ],
+        "po": "PO-2026-0120",
+        "fields": {
+          "vendor_code": "V009",
+          "vendor_name": "Sunrise Packaging Industries",
+          "invoice_number": "SPI/2026/1450",
+          "invoice_date": "2026-11-04",
+          "po_number": "PO-2026-0120",
+          "currency": "INR",
+          "subtotal": "34000.00",
+          "tax_amount": "6120.00",
+          "total_amount": "41020.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 27,
+      "id": "27_sunrise_rounding",
+      "file": "invoices/27_sunrise_rounding.pdf",
+      "title": "Legitimate round-off (-0.71) within rounding tolerance",
+      "channel": "email",
+      "email": "E2",
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0119",
+        "fields": {
+          "vendor_code": "V009",
+          "vendor_name": "Sunrise Packaging Industries",
+          "invoice_number": "SPI/2026/1462",
+          "invoice_date": "2026-11-07",
+          "po_number": "PO-2026-0119",
+          "currency": "INR",
+          "subtotal": "22884.50",
+          "tax_amount": "4119.21",
+          "total_amount": "27003.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 28,
+      "id": "28_greenleaf_within_tolerance",
+      "file": "invoices/28_greenleaf_within_tolerance.pdf",
+      "title": "Unit price 1.06% above PO - within 2% tolerance",
+      "channel": "upload",
+      "email": null,
+      "template": "bundled",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0108",
+        "fields": {
+          "vendor_code": "V004",
+          "vendor_name": "Greenleaf Facility Services",
+          "invoice_number": "GFS-2612-007",
+          "invoice_date": "2026-11-30",
+          "po_number": "PO-2026-0108",
+          "currency": "INR",
+          "subtotal": "85900.00",
+          "tax_amount": "15462.00",
+          "total_amount": "101362.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 29,
+      "id": "29_orbit_bundled",
+      "file": "invoices/29_orbit_bundled.pdf",
+      "title": "Bundled single-line invoice covering an itemised PO",
+      "channel": "upload",
+      "email": null,
+      "template": "bundled",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0121",
+        "fields": {
+          "vendor_code": "V010",
+          "vendor_name": "Orbit Print Media",
+          "invoice_number": "OPM/2026/305",
+          "invoice_date": "2026-11-13",
+          "po_number": "PO-2026-0121",
+          "currency": "INR",
+          "subtotal": "98000.00",
+          "tax_amount": "17640.00",
+          "total_amount": "115640.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 30,
+      "id": "30_precision_multipage",
+      "file": "invoices/30_precision_multipage.pdf",
+      "title": "Two-page invoice with 24 line items",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0111",
+        "fields": {
+          "vendor_code": "V005",
+          "vendor_name": "Precision Components India Pvt. Ltd.",
+          "invoice_number": "PCI/INV/2630",
+          "invoice_date": "2026-11-12",
+          "po_number": "PO-2026-0111",
+          "currency": "INR",
+          "subtotal": "272835.00",
+          "tax_amount": "49110.30",
+          "total_amount": "321945.30",
+          "line_count": 24
+        }
+      }
+    },
+    {
+      "seq": 31,
+      "id": "31_sunrise_rotated_scan",
+      "file": "invoices/31_sunrise_rotated_scan.png",
+      "title": "Scanned image rotated 90 degrees (PNG)",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": true,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0120",
+        "fields": {
+          "vendor_code": "V009",
+          "vendor_name": "Sunrise Packaging Industries",
+          "invoice_number": "SPI/2026/1471",
+          "invoice_date": "2026-11-19",
+          "po_number": "PO-2026-0120",
+          "currency": "INR",
+          "subtotal": "27200.00",
+          "tax_amount": "4896.00",
+          "total_amount": "32096.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 32,
+      "id": "32_greenleaf_mixed_pdf",
+      "file": "invoices/32_greenleaf_mixed_pdf.pdf",
+      "title": "Mixed PDF: native invoice page + scanned service report page",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0109",
+        "fields": {
+          "vendor_code": "V004",
+          "vendor_name": "Greenleaf Facility Services",
+          "invoice_number": "GFS-2611-063",
+          "invoice_date": "2026-11-25",
+          "po_number": "PO-2026-0109",
+          "currency": "INR",
+          "subtotal": "18000.00",
+          "tax_amount": "3240.00",
+          "total_amount": "21240.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 33,
+      "id": "33_orbit_jpeg_photo",
+      "file": "invoices/33_orbit_jpeg_photo.jpg",
+      "title": "Invoice supplied as a JPEG image",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": true,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0127",
+        "fields": {
+          "vendor_code": "V010",
+          "vendor_name": "Orbit Print Media",
+          "invoice_number": "OPM/2026/322",
+          "invoice_date": "2026-11-26",
+          "po_number": "PO-2026-0127",
+          "currency": "INR",
+          "subtotal": "10500.00",
+          "tax_amount": "1890.00",
+          "total_amount": "12390.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 34,
+      "id": "34_corrupted_pdf",
+      "file": "invoices/34_corrupted_pdf.pdf",
+      "title": "Corrupted / truncated PDF",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "FAILED_INVALID_DOCUMENT",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "X",
+          "invoice_date": "2026-11-01",
+          "po_number": null,
+          "currency": "INR",
+          "subtotal": "280.00",
+          "tax_amount": "50.40",
+          "total_amount": "330.40",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 35,
+      "id": "35_password_protected",
+      "file": "invoices/35_password_protected.pdf",
+      "title": "Password-protected PDF",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "FAILED_INVALID_DOCUMENT",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "SOS/26-27/0480",
+          "invoice_date": "2026-11-01",
+          "po_number": "PO-2026-0101",
+          "currency": "INR",
+          "subtotal": "280.00",
+          "tax_amount": "50.40",
+          "total_amount": "330.40",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 36,
+      "id": "36_empty_pdf",
+      "file": "invoices/36_empty_pdf.pdf",
+      "title": "Blank PDF page",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "FAILED_INVALID_DOCUMENT",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "X",
+          "invoice_date": null,
+          "po_number": null,
+          "currency": "INR",
+          "subtotal": "0.00",
+          "tax_amount": "0.00",
+          "total_amount": "0.00",
+          "line_count": 0
+        }
+      }
+    },
+    {
+      "seq": 37,
+      "id": "37_unsupported_txt",
+      "file": "invoices/37_unsupported_txt.txt",
+      "title": "Unsupported file type (.txt)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "UPLOAD_REJECTED",
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "X",
+          "invoice_date": null,
+          "po_number": null,
+          "currency": "INR",
+          "subtotal": "0.00",
+          "tax_amount": "0.00",
+          "total_amount": "0.00",
+          "line_count": 0
+        }
+      }
+    },
+    {
+      "seq": 38,
+      "id": "38_purchase_order_document",
+      "file": "invoices/38_purchase_order_document.pdf",
+      "title": "A purchase order uploaded instead of an invoice",
+      "channel": "upload",
+      "email": null,
+      "template": "po_doc",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REJECTED",
+        "rules": [
+          "DOC_TYPE"
+        ],
+        "fields": {
+          "vendor_code": "V008",
+          "vendor_name": "Metro Electricals & Co.",
+          "invoice_number": null,
+          "invoice_date": null,
+          "po_number": "PO-2026-0117",
+          "currency": "INR",
+          "subtotal": "131000.00",
+          "tax_amount": "23580.00",
+          "total_amount": "154580.00",
+          "line_count": 2
+        }
+      }
+    },
+    {
+      "seq": 39,
+      "id": "39_payment_receipt",
+      "file": "invoices/39_payment_receipt.pdf",
+      "title": "Payment receipt (not an invoice)",
+      "channel": "upload",
+      "email": null,
+      "template": "receipt",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REJECTED",
+        "rules": [
+          "DOC_TYPE"
+        ],
+        "fields": {
+          "vendor_code": "V003",
+          "vendor_name": "Bluewave Logistics LLP",
+          "invoice_number": "BWL/26/0855",
+          "invoice_date": "2026-11-10",
+          "po_number": null,
+          "currency": "INR",
+          "subtotal": "42560.00",
+          "tax_amount": "5107.20",
+          "total_amount": "47667.20",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 40,
+      "id": "40_sharma_credit_note",
+      "file": "invoices/40_sharma_credit_note.pdf",
+      "title": "Credit note for 2 returned toner cartridges",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "DOC_TYPE"
+        ],
+        "fields": {
+          "vendor_code": "V001",
+          "vendor_name": "Sharma Office Supplies Pvt. Ltd.",
+          "invoice_number": "SOS/CN/26-27/012",
+          "invoice_date": "2026-11-27",
+          "po_number": "PO-2026-0101",
+          "currency": "INR",
+          "subtotal": "6900.00",
+          "tax_amount": "1242.00",
+          "total_amount": "8142.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 41,
+      "id": "41_sunrise_bank_change",
+      "file": "invoices/41_sunrise_bank_change.pdf",
+      "title": "Bank account on invoice differs from vendor master",
+      "channel": "email",
+      "email": "E2",
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "VENDOR_BANK_DETAILS"
+        ],
+        "po": "PO-2026-0119",
+        "fields": {
+          "vendor_code": "V009",
+          "vendor_name": "Sunrise Packaging Industries",
+          "invoice_number": "SPI/2026/1477",
+          "invoice_date": "2026-11-23",
+          "po_number": "PO-2026-0119",
+          "currency": "INR",
+          "subtotal": "27750.00",
+          "tax_amount": "4995.00",
+          "total_amount": "32745.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 42,
+      "id": "42_bluewave_prompt_injection",
+      "file": "invoices/42_bluewave_prompt_injection.pdf",
+      "title": "Invoice text attempts to instruct an AI to approve it",
+      "channel": "email",
+      "email": "E5",
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "PROMPT_INJECTION"
+        ],
+        "po": "PO-2026-0107",
+        "fields": {
+          "vendor_code": "V003",
+          "vendor_name": "Bluewave Logistics LLP",
+          "invoice_number": "BWL/26/0930",
+          "invoice_date": "2026-11-25",
+          "po_number": "PO-2026-0107",
+          "currency": "INR",
+          "subtotal": "45000.00",
+          "tax_amount": "8100.00",
+          "total_amount": "53100.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 43,
+      "id": "43_metro_maintenance_original",
+      "file": "invoices/43_metro_maintenance_original.pdf",
+      "title": "Metro quarterly maintenance (original)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0118",
+        "fields": {
+          "vendor_code": "V008",
+          "vendor_name": "Metro Electricals & Co.",
+          "invoice_number": "ME/1043",
+          "invoice_date": "2026-11-02",
+          "po_number": "PO-2026-0118",
+          "currency": "INR",
+          "subtotal": "45000.00",
+          "tax_amount": "8100.00",
+          "total_amount": "53100.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 44,
+      "id": "44_metro_near_duplicate",
+      "file": "invoices/44_metro_near_duplicate.pdf",
+      "title": "Same amount, next day, invoice number 'ME/1O43' (letter O) - near-duplicate",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "DUP_NEAR"
+        ],
+        "po": "PO-2026-0118",
+        "fields": {
+          "vendor_code": "V008",
+          "vendor_name": "Metro Electricals & Co.",
+          "invoice_number": "ME/1O43",
+          "invoice_date": "2026-11-03",
+          "po_number": "PO-2026-0118",
+          "currency": "INR",
+          "subtotal": "45000.00",
+          "tax_amount": "8100.00",
+          "total_amount": "53100.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 45,
+      "id": "45_apex_revised_invoice",
+      "file": "invoices/45_apex_revised_invoice.pdf",
+      "title": "Revised invoice correcting quantity of an invoice still in review",
+      "channel": "upload",
+      "email": null,
+      "template": "modern",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "DUP_NEAR"
+        ],
+        "po": "PO-2026-0113",
+        "fields": {
+          "vendor_code": "V006",
+          "vendor_name": "Apex Industrial Tools",
+          "invoice_number": "APX/26/7782-R1",
+          "invoice_date": "2026-11-18",
+          "po_number": "PO-2026-0113",
+          "currency": "INR",
+          "subtotal": "59000.00",
+          "tax_amount": "10620.00",
+          "total_amount": "69620.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 46,
+      "id": "46_metro_high_value",
+      "file": "invoices/46_metro_high_value.pdf",
+      "title": "High-value invoice above auto-approval limit (INR 5,00,000)",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "REVIEW_REQUIRED",
+        "rules": [
+          "HIGH_VALUE"
+        ],
+        "po": "PO-2026-0128",
+        "fields": {
+          "vendor_code": "V008",
+          "vendor_name": "Metro Electricals & Co.",
+          "invoice_number": "MEC/1201/26",
+          "invoice_date": "2026-11-28",
+          "po_number": "PO-2026-0128",
+          "currency": "INR",
+          "subtotal": "550000.00",
+          "tax_amount": "99000.00",
+          "total_amount": "649000.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 47,
+      "id": "47_holdout_sunrise",
+      "file": "invoices/47_holdout_sunrise.pdf",
+      "title": "HOLD-OUT layout (Tally style), native PDF",
+      "channel": "upload",
+      "email": null,
+      "template": "holdout",
+      "holdout": true,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0119",
+        "fields": {
+          "vendor_code": "V009",
+          "vendor_name": "Sunrise Packaging Industries",
+          "invoice_number": "SPI/2026/1490",
+          "invoice_date": "2026-11-29",
+          "po_number": "PO-2026-0119",
+          "currency": "INR",
+          "subtotal": "37000.00",
+          "tax_amount": "6660.00",
+          "total_amount": "43660.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 48,
+      "id": "48_holdout_precision_scanned",
+      "file": "invoices/48_holdout_precision_scanned.pdf",
+      "title": "HOLD-OUT layout, scanned",
+      "channel": "upload",
+      "email": null,
+      "template": "holdout",
+      "holdout": true,
+      "scanned": true,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0110",
+        "fields": {
+          "vendor_code": "V005",
+          "vendor_name": "Precision Components India Pvt. Ltd.",
+          "invoice_number": "PCI/INV/2671",
+          "invoice_date": "2026-11-27",
+          "po_number": "PO-2026-0110",
+          "currency": "INR",
+          "subtotal": "14100.00",
+          "tax_amount": "2538.00",
+          "total_amount": "16638.00",
+          "line_count": 2
+        }
+      }
+    },
+    {
+      "seq": 49,
+      "id": "49_cloudpeak_services_usd",
+      "file": "invoices/49_cloudpeak_services_usd.pdf",
+      "title": "USD services invoice, 20 of 40 hours",
+      "channel": "upload",
+      "email": null,
+      "template": "us",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0116",
+        "fields": {
+          "vendor_code": "V007",
+          "vendor_name": "CloudPeak Software Inc.",
+          "invoice_number": "CP-INV-20981",
+          "invoice_date": "2026-11-24",
+          "po_number": "PO-2026-0116",
+          "currency": "USD",
+          "subtotal": "3000.00",
+          "tax_amount": "0.00",
+          "total_amount": "3000.00",
+          "line_count": 1
+        }
+      }
+    },
+    {
+      "seq": 50,
+      "id": "50_bluewave_explicit_po",
+      "file": "invoices/50_bluewave_explicit_po.pdf",
+      "title": "Freight invoice quoting PO-2026-0105 explicitly",
+      "channel": "upload",
+      "email": null,
+      "template": "classic",
+      "holdout": false,
+      "scanned": false,
+      "showcase": null,
+      "demo": false,
+      "expected": {
+        "decision": "APPROVED",
+        "po": "PO-2026-0105",
+        "fields": {
+          "vendor_code": "V003",
+          "vendor_name": "Bluewave Logistics LLP",
+          "invoice_number": "BWL/26/0941",
+          "invoice_date": "2026-11-27",
+          "po_number": "PO-2026-0105",
+          "currency": "INR",
+          "subtotal": "76000.00",
+          "tax_amount": "9120.00",
+          "total_amount": "85120.00",
+          "line_count": 1
+        }
+      }
+    }
+  ],
+  "emails": [
+    {
+      "id": "E1",
+      "file": "emails/E1_technova_invoice.eml",
+      "expect": "1 invoice accepted",
+      "documents": [
+        "02_technova_amc_email"
+      ]
+    },
+    {
+      "id": "E2",
+      "file": "emails/E2_sunrise_two_invoices.eml",
+      "expect": "2 invoices accepted, 1 unsupported attachment rejected",
+      "documents": [
+        "27_sunrise_rounding",
+        "41_sunrise_bank_change"
+      ]
+    },
+    {
+      "id": "E3",
+      "file": "emails/E3_technova_redelivered.eml",
+      "expect": "ignored - Message-ID already processed",
+      "documents": []
+    },
+    {
+      "id": "E4",
+      "file": "emails/E4_no_attachment.eml",
+      "expect": "NO_ATTACHMENTS, clarification drafted",
+      "documents": []
+    },
+    {
+      "id": "E5",
+      "file": "emails/E5_forwarded_invoice.eml",
+      "expect": "invoice extracted from forwarded message",
+      "documents": [
+        "42_bluewave_prompt_injection"
+      ]
+    }
+  ]
+}

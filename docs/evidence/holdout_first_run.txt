@@ -1,0 +1,15 @@
+ERR 47_holdout_sunrise                           23 ms  ocr=False misses=1
+      - po_number: expected='PO-2026-0119' got='2026-0119'
+ERR 48_holdout_precision_scanned               7435 ms  ocr=True  misses=1
+      - po_number: expected='PO-2026-0110' got='2026-0110'
+
+Field accuracy:
+  invoice_number   2/2  100.0%
+  invoice_date     2/2  100.0%
+  po_number        0/2  0.0%
+  currency         2/2  100.0%
+  subtotal         2/2  100.0%
+  tax_amount       2/2  100.0%
+  total_amount     2/2  100.0%
+  vendor_name      2/2  100.0%
+  line_count       2/2

@@ -1,0 +1,10 @@
+Randomised robustness set: n=80, seed=4242
+  invoice_number  80/80 (100%)   native 48/48   scanned 32/32
+  invoice_date    80/80 (100%)   native 48/48   scanned 32/32
+  po_number       79/80 (99%)   native 48/48   scanned 31/32
+  subtotal        80/80 (100%)   native 48/48   scanned 32/32
+  tax_amount      80/80 (100%)   native 48/48   scanned 32/32
+  total_amount    80/80 (100%)   native 48/48   scanned 32/32
+  vendor_name     80/80 (100%)   native 48/48   scanned 32/32
+  all fields correct: native 48/48, scanned 31/32
+   miss: {'doc': 38, 'kind': 'scanned', 'field': 'po_number', 'expected': 'PO-2026-0119', 'got': 'PO-2026-01'}

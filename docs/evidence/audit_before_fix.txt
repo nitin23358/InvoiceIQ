@@ -1,0 +1,254 @@
+FF.FFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFF.F                         [100%]
+================================== FAILURES ===================================
+E   AssertionError: {1: 'APPROVED', 2: 'APPROVED'}
+    assert ['APPROVED', 'APPROVED'] == ['APPROVED', 'REJECTED']
+      
+      At index 1 diff: 'APPROVED' != 'REJECTED'
+      Use -v to get more diff
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:95: AssertionError: {1: 'APPROVED', 2: 'APPROVED'}
+E   AssertionError: assert 'APPROVED' == 'REJECTED'
+      
+      - REJECTED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:112: AssertionError: assert 'APPROVED' == 'REJECTED'
+E   AssertionError: {"id":2,"ref":"IQ-000002","source":"UPLOAD","filename":"nonum.pdf","processing_status":"DECIDED","decision":"REVIEW_REQUIRED","final_decision":"APPROVED","effective_decision":"APPROVED","review_status":"RESOLVED","doc_type":"invoice","vendor_id":1,"vendor_name":"Sharma Office Supplies Pvt. Ltd.","vendor_known
+    assert 200 == 409
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:146: AssertionError: {"id":2,"ref":"IQ-000002","source":"UPLOAD","filename":"nonum.pdf","processing_status":"DECIDED","decision":"REVIEW_REQUIRED","final_decision":"APPROVED","effective_decision":"APPROVED","review_status":"RESOLVED","doc_type":"invoice","vend
+E   AssertionError: {"id":2,"ref":"IQ-000002","source":"UPLOAD","filename":"b.pdf","processing_status":"DECIDED","decision":"REJECTED","final_decision":"APPROVED","effective_decision":"APPROVED","review_status":"RESOLVED","doc_type":"invoice","vendor_id":1,"vendor_name":"Sharma Office Supplies Pvt. Ltd.","vendor_known":true,"inv
+    assert 200 in (403, 409)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:156: AssertionError: {"id":2,"ref":"IQ-000002","source":"UPLOAD","filename":"b.pdf","processing_status":"DECIDED","decision":"REJECTED","final_decision":"APPROVED","effective_decision":"APPROVED","review_status":"RESOLVED","doc_type":"invoice","vendor_id":1,"v
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0020 for INR 59,000.00 matches PO-2026-0101 and passed all 26 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:164: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0020 for INR 59,000.00 matches PO-2026-0101 and passed all 26 applicable checks.
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0021 for INR 70,800.00 matches PO-2026-0102 and passed all 26 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:171: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0021 for INR 70,800.00 matches PO-2026-0102 and passed all 26 applicable checks.
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0022 for INR 43,520.00 matches PO-2026-0102 and passed all 28 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:178: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0022 for INR 43,520.00 matches PO-2026-0102 and passed all 28 applicable checks.
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0023 for INR 65,120.00 matches PO-2026-0102 and passed all 28 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:183: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0023 for INR 65,120.00 matches PO-2026-0102 and passed all 28 applicable checks.
+E   AssertionError: assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = decide(<tests.conftest.Helper object at 0x000002669ACD8F50>, {'id': 1, 'ref': 'IQ-000001', 'source': 'UPLOAD', 'filename': 'neg.pdf', ...})
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:207: AssertionError: assert 200 == 422
+E   AssertionError: assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = decide(<tests.conftest.Helper object at 0x000002669A787E30>, {'id': 1, 'ref': 'IQ-000001', 'source': 'UPLOAD', 'filename': 'neg.pdf', ...})
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:207: AssertionError: assert 200 == 422
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0025 for INR 40,120.00 matches PO-2026-0102 and passed all 26 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:214: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0025 for INR 40,120.00 matches PO-2026-0102 and passed all 26 applicable checks.
+E   AssertionError: assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = decide(<tests.conftest.Helper object at 0x000002669AFFD8D0>, {'id': 1, 'ref': 'IQ-000001', 'source': 'UPLOAD', 'filename': 'nototal.pdf', ...})
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:221: AssertionError: assert 200 == 422
+E   AssertionError: assert 200 == 403
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = decide(<tests.conftest.Helper object at 0x000002669AFFC210>, {'id': 1, 'ref': 'IQ-000001', 'source': 'UPLOAD', 'filename': '40_sharma_credit_note.pdf', ...})
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:227: AssertionError: assert 200 == 403
+E   AssertionError: assert 202 == 403
+     +  where 202 = <Response [202 Accepted]>.status_code
+     +    where <Response [202 Accepted]> = post('/api/invoices/1/reprocess', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJjbGVya0BpbnZvaWNlaXEuZGVtbyIsInJvbGUiOiJhcF9jbGVyayIsImlhdCI6MTc5NjE4ODc0NCwiZXhwIjoxNzk2MjE3NTQ0fQ.wUL_rCtjjyGYWvgKAjMOViCjmGGl4aONYLtFPQUHAu4'})
+     +      where post = <starlette.testclient.TestClient object at 0x000002669964C050>.post
+     +        where <starlette.testclient.TestClient object at 0x000002669964C050> = <tests.conftest.Helper object at 0x000002669AF82680>.c
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:236: AssertionError: assert 202 == 403
+E   AssertionError: assert Decimal('40120.00') == Decimal('0')
+     +  where Decimal('40120.00') = committed('PO-2026-0102')
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:252: AssertionError: assert Decimal('40120.00') == Decimal('0')
+E   AssertionError: [409, 200, 200, 200, 200, 200]
+    assert 5 == 1
+     +  where 5 = <built-in method count of list object at 0x000002669AE03780>(200)
+     +    where <built-in method count of list object at 0x000002669AE03780> = [409, 200, 200, 200, 200, 200].count
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:262: AssertionError: [409, 200, 200, 200, 200, 200]
+E   AssertionError: assert Decimal('-160480.00') == 0
+     +  where Decimal('-160480.00') = committed('PO-2026-0102')
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:274: AssertionError: assert Decimal('-160480.00') == 0
+E   AssertionError: Needs review: Approving this invoice would exceed the authorisation on PO-2026-0102 by INR 1,20,360.00. PO authorised INR 1,20,360.00; previously committed INR 1,20,360.00; remaining INR 0.00; this invoice INR 1,20,360.00. Also: 'Ergonomic mesh office chair': PO quantity 12, already invoiced 12, this invoice 
+    assert 'REVIEW_REQUIRED' == 'APPROVED'
+      
+      - APPROVED
+      + REVIEW_REQUIRED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:287: AssertionError: Needs review: Approving this invoice would exceed the authorisation on PO-2026-0102 by INR 1,20,360.00. PO authorised INR 1,20,360.00; previously committed INR 1,20,360.00; remaining INR 0.00; this invoice INR 1,20,360.00. Also: 'Ergonomic
+E   AssertionError: assert None == 'APPROVED'
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:305: AssertionError: assert None == 'APPROVED'
+E   AssertionError: assert 1 is None
+     +  where 1 = claim_job('w')
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:318: AssertionError: assert 1 is None
+E   AssertionError: assert ('APPROVED' == 'APPROVED'
+      
+        APPROVED and 56 == 28)
+     +  where 56 = len(['DOC_TYPE', 'PROMPT_INJECTION', 'EXTRACTION_QUALITY', 'REQ_INVOICE_NUMBER', 'REQ_INVOICE_DATE', 'INVOICE_DATE_RANGE', ...])
+     +  and   28 = len({'ARITH_LINES_SUBTOTAL', 'ARITH_LINE_MATH', 'ARITH_TAX', 'ARITH_TOTAL', 'DOC_TYPE', 'DUP_BUSINESS', ...})
+     +    where {'ARITH_LINES_SUBTOTAL', 'ARITH_LINE_MATH', 'ARITH_TAX', 'ARITH_TOTAL', 'DOC_TYPE', 'DUP_BUSINESS', ...} = set(['DOC_TYPE', 'PROMPT_INJECTION', 'EXTRACTION_QUALITY', 'REQ_INVOICE_NUMBER', 'REQ_INVOICE_DATE', 'INVOICE_DATE_RANGE', ...])
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:334: AssertionError: assert ('APPROVED' == 'APPROVED'
+E   AssertionError: Approved: Sunrise Packaging Industries invoice SPI/2026/1477 for INR 32,745.00 matches PO-2026-0119 and passed all 28 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:343: AssertionError: Approved: Sunrise Packaging Industries invoice SPI/2026/1477 for INR 32,745.00 matches PO-2026-0119 and passed all 28 applicable checks.
+E   AssertionError: assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:351: AssertionError: assert 'APPROVED' == 'REVIEW_REQUIRED'
+E   AssertionError: Approved: Metro Electricals & Co. invoice MEC/1201/26 for INR 6,49,000.00 matches PO-2026-0128 and passed all 27 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:361: AssertionError: Approved: Metro Electricals & Co. invoice MEC/1201/26 for INR 6,49,000.00 matches PO-2026-0128 and passed all 27 applicable checks.
+E   AssertionError: Approved: Bluewave Logistics LLP invoice BWL/26/0912 for INR 83,440.00 matches its PO and passed all 19 applicable checks. Note: Invoice has no PO reference. 3 open POs are plausible (PO-2026-0106, PO-2026-0105, PO-2026-0107); top scores 61 vs 61 are too close to choose safely. Candidates: PO-2026-0106 (score
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:369: AssertionError: Approved: Bluewave Logistics LLP invoice BWL/26/0912 for INR 83,440.00 matches its PO and passed all 19 applicable checks. Note: Invoice has no PO reference. 3 open POs are plausible (PO-2026-0106, PO-2026-0105, PO-2026-0107); top scores 6
+E   assert 500 == 422
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:377: assert 500 == 422
+E   assert 500 == 422
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:377: assert 500 == 422
+E   assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:377: assert 200 == 422
+E   assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:377: assert 200 == 422
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice ZGT-88123 for INR 40,120.00 matches PO-2026-0102 and passed all 27 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:386: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice ZGT-88123 for INR 40,120.00 matches PO-2026-0102 and passed all 27 applicable checks.
+E   assert (<app.models.Vendor object at 0x000002669B5293D0> is None or 'FUZZY' in ('TEXT_SCAN', 'WEAK'))
+     +  where <app.models.Vendor object at 0x000002669B5293D0> = VendorMatch(vendor=<app.models.Vendor object at 0x000002669B5293D0>, method='FUZZY', score=100.0, detail="Name 'Technova Imports Exports and General Trading' is similar (100%) to TechNova Solutions Pvt. Ltd.", tax_id_conflict=False).vendor
+     +  and   'FUZZY' = VendorMatch(vendor=<app.models.Vendor object at 0x000002669B5293D0>, method='FUZZY', score=100.0, detail="Name 'Technova Imports Exports and General Trading' is similar (100%) to TechNova Solutions Pvt. Ltd.", tax_id_conflict=False).method
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:394: assert (<app.models.Vendor object at 0x000002669B5293D0> is None or 'FUZZY' in ('TEXT_SCAN', 'WEAK'))
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0040 for INR 40,120.00 matches PO-2026-0102 and passed all 28 applicable checks.
+    assert 'VENDOR_BANK_DETAILS' in set()
+     +  where set() = <function Helper.failed at 0x00000266996798A0>({'id': 1, 'ref': 'IQ-000001', 'source': 'UPLOAD', 'filename': 'two_accts.pdf', ...})
+     +    where <function Helper.failed at 0x00000266996798A0> = <tests.conftest.Helper object at 0x000002669B4ED6D0>.failed
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:399: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0040 for INR 40,120.00 matches PO-2026-0102 and passed all 28 applicable checks.
+E   AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0041 for INR 40,120.00 matches PO-2026-0102 and passed all 28 applicable checks.
+    assert 'APPROVED' == 'REVIEW_REQUIRED'
+      
+      - REVIEW_REQUIRED
+      + APPROVED
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:421: AssertionError: Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/77/0041 for INR 40,120.00 matches PO-2026-0102 and passed all 28 applicable checks.
+E   AssertionError: assert ('1,000', 'Rs... '18%', 'n/a') == ('1000', '450...', '18', None)
+      
+      At index 0 diff: '1,000' != '1000'
+      Use -v to get more diff
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:439: AssertionError: assert ('1,000', 'Rs... '18%', 'n/a') == ('1000', '450...', '18', None)
+E   AssertionError: {'filename': 'm.eml', 'status': 'PROCESSED', 'email_id': 1, 'message_id': '<audit-1@x>', ...}
+    assert 2 == 1
+     +  where 2 = len([{'invoice_id': 1, 'run_id': 1, 'filename': 'image001.png'}, {'invoice_id': 2, 'run_id': 2, 'filename': 'inv.pdf'}])
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:459: AssertionError: {'filename': 'm.eml', 'status': 'PROCESSED', 'email_id': 1, 'message_id': '<audit-1@x>', ...}
+E   AssertionError: assert '1,00,300.00' not in 'Dear Precis...P workflow.)'
+      
+      '1,00,300.00' is contained here:
+        rised INR 1,00,300.00; previously committed INR 60,180.00; remaining INR 40,120.00; this invoice INR 47,642.50.
+      ?           +++++++++++
+        - 'CNC machining services (per hour)': PO quantity 400, already invoiced 240, this invoice 190 - exceeds the PO by 30.
+        
+        Please review and send a corrected invoice or credit note if appropriate....
+      
+      ...Full output truncated, use '-vv' to show
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:470: AssertionError: assert '1,00,300.00' not in 'Dear Precis...P workflow.)'
+E   AssertionError: assert 200 == 401
+     +  where 200 = <Response [200 OK]>.status_code
+     +    where <Response [200 OK]> = get('/api/invoices', headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk2Mjc1MTgyfQ.vyfIRYyjEzTb7Abc88z_rHqIyWvch9KOMB5_CEJcHgI'})
+     +      where get = <starlette.testclient.TestClient object at 0x000002669964C050>.get
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:478: AssertionError: assert 200 == 401
+E   assert 200 == 401
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:489: assert 200 == 401
+E   AssertionError: assert ('EXPLICIT' == 'MANUAL'
+      
+      - MANUAL
+      + EXPLICIT)
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:502: AssertionError: assert ('EXPLICIT' == 'MANUAL'
+E   assert (1 == 1 and 1 == 0)
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:510: assert (1 == 1 and 1 == 0)
+E   AssertionError: assert 'ARITH_TOTAL' in set()
+     +  where set() = <function Helper.failed at 0x00000266996798A0>({'id': 1, 'ref': 'IQ-000001', 'source': 'UPLOAD', 'filename': '27_sunrise_rounding.pdf', ...})
+     +    where <function Helper.failed at 0x00000266996798A0> = <tests.conftest.Helper object at 0x000002669DD922D0>.failed
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:518: AssertionError: assert 'ARITH_TOTAL' in set()
+E   assert 500 == 422
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:525: assert 500 == 422
+E   assert 500 == 422
+     +  where 500 = <Response [500 Internal Server Error]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:525: assert 500 == 422
+E   assert 200 == 422
+     +  where 200 = <Response [200 OK]>.status_code
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:525: assert 200 == 422
+E   assert (1 == 0)
+C:\Users\hp\OneDrive\Desktop\Zamp\backend\tests\test_audit_defects.py:532: assert (1 == 0)
+=========================== short test summary info ===========================
+FAILED tests/test_audit_defects.py::test_C01_slow_first_copy_fast_second_copy_pays_once
+FAILED tests/test_audit_defects.py::test_C01_failed_invoice_reprocessed_after_resubmission_pays_once
+FAILED tests/test_audit_defects.py::test_C02_correcting_then_approving_without_revalidation_is_refused
+FAILED tests/test_audit_defects.py::test_C03_hard_block_cannot_be_bypassed_while_revalidation_is_queued
+FAILED tests/test_audit_defects.py::test_C04_single_line_of_multi_line_po_is_price_checked
+FAILED tests/test_audit_defects.py::test_C05_goods_that_were_never_ordered_are_not_bundled
+FAILED tests/test_audit_defects.py::test_C06_excess_tax_rate_on_partial_invoice
+FAILED tests/test_audit_defects.py::test_C06_unordered_freight_charge_on_partial_invoice
+FAILED tests/test_audit_defects.py::test_C07_non_positive_total_never_approved[-40120.00]
+FAILED tests/test_audit_defects.py::test_C07_non_positive_total_never_approved[0.00]
+FAILED tests/test_audit_defects.py::test_C08_invoice_without_readable_lines_is_not_auto_approved
+FAILED tests/test_audit_defects.py::test_C09_invoice_without_total_cannot_be_approved_by_anyone
+FAILED tests/test_audit_defects.py::test_C10_credit_note_cannot_be_released_for_payment
+FAILED tests/test_audit_defects.py::test_C11_reprocessing_a_rejected_invoice_does_not_consume_po
+FAILED tests/test_audit_defects.py::test_C11_reversed_approval_then_reprocess_keeps_ledger_consistent
+FAILED tests/test_audit_defects.py::test_C12_parallel_manual_approvals_commit_once
+FAILED tests/test_audit_defects.py::test_C12_parallel_reversals_release_once
+FAILED tests/test_audit_defects.py::test_C13_crash_after_decision_commit_does_not_flip_decision
+FAILED tests/test_audit_defects.py::test_H01_restart_shortly_after_crash_recovers_job
+FAILED tests/test_audit_defects.py::test_H02_poison_document_does_not_crash_loop_for_ever
+FAILED tests/test_audit_defects.py::test_H03_retry_does_not_duplicate_rule_results
+FAILED tests/test_audit_defects.py::test_H04_clerk_cannot_edit_away_the_bank_change_control
+FAILED tests/test_audit_defects.py::test_H04_corrector_cannot_approve_own_financial_correction
+FAILED tests/test_audit_defects.py::test_H05_missing_currency_limit_is_not_unlimited
+FAILED tests/test_audit_defects.py::test_H06_non_po_invoice_not_approved_when_po_rule_is_downgraded
+FAILED tests/test_audit_defects.py::test_H07_invalid_rule_config_is_rejected_not_activated[bad0]
+FAILED tests/test_audit_defects.py::test_H07_invalid_rule_config_is_rejected_not_activated[bad1]
+FAILED tests/test_audit_defects.py::test_H07_invalid_rule_config_is_rejected_not_activated[bad2]
+FAILED tests/test_audit_defects.py::test_H07_invalid_rule_config_is_rejected_not_activated[bad3]
+FAILED tests/test_audit_defects.py::test_H08_vendor_named_only_in_body_text_is_not_trusted
+FAILED tests/test_audit_defects.py::test_H08_partial_name_overlap_is_not_a_fuzzy_match
+FAILED tests/test_audit_defects.py::test_H09_second_bank_account_on_invoice_is_detected
+FAILED tests/test_audit_defects.py::test_H10_extractor_conflict_on_total_is_never_auto_approved
+FAILED tests/test_audit_defects.py::test_H11_llm_line_numbers_are_normalised
+FAILED tests/test_audit_defects.py::test_H12_inline_signature_logo_does_not_become_an_invoice
+FAILED tests/test_audit_defects.py::test_H13_internal_po_balance_not_disclosed_to_vendor
+FAILED tests/test_audit_defects.py::test_H14_published_default_jwt_secret_is_not_used
+FAILED tests/test_audit_defects.py::test_H15_query_string_token_only_on_stream_and_file_routes
+FAILED tests/test_audit_defects.py::test_M01_reviewer_selected_po_is_reported_as_manual
+FAILED tests/test_audit_defects.py::test_M02_dashboard_does_not_count_human_assisted_as_straight_through
+FAILED tests/test_audit_defects.py::test_M03_configured_rounding_tolerance_is_actually_used
+FAILED tests/test_audit_defects.py::test_M04_bad_corrections_return_422[invoice_date-31/02/2026]
+FAILED tests/test_audit_defects.py::test_M04_bad_corrections_return_422[total_amount-NaN]
+FAILED tests/test_audit_defects.py::test_M04_bad_corrections_return_422[total_amount--5]
+FAILED tests/test_audit_defects.py::test_M05_po_csv_with_unknown_status_is_rejected
+45 failed, 3 passed in 41.08s

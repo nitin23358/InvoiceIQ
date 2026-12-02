@@ -1,0 +1,95 @@
+{
+  "n": 80,
+  "seed": 777,
+  "fields": {
+    "invoice_number": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        29,
+        30
+      ]
+    },
+    "invoice_date": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        30,
+        30
+      ]
+    },
+    "po_number": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        30,
+        30
+      ]
+    },
+    "subtotal": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        30,
+        30
+      ]
+    },
+    "tax_amount": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        30,
+        30
+      ]
+    },
+    "total_amount": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        30,
+        30
+      ]
+    },
+    "vendor_name": {
+      "native": [
+        50,
+        50
+      ],
+      "scanned": [
+        30,
+        30
+      ]
+    }
+  },
+  "perfect": {
+    "native": [
+      50,
+      50
+    ],
+    "scanned": [
+      29,
+      30
+    ]
+  },
+  "misses": [
+    {
+      "doc": 22,
+      "kind": "scanned",
+      "field": "invoice_number",
+      "expected": "006-4998",
+      "got": null
+    }
+  ]
+}

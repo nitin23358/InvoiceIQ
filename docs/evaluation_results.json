@@ -1,0 +1,1043 @@
+{
+  "documents": 50,
+  "decision_accuracy": "50/50",
+  "expected_rule_coverage": "50/50",
+  "po_match_accuracy": "39/39",
+  "false_auto_approvals": [],
+  "false_rejections": [],
+  "manual_review_rate": "21/50",
+  "duplicate_detection": {
+    "true_positive": 3,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "field_accuracy": {
+    "invoice_number": "44/44",
+    "invoice_date": "44/44",
+    "po_number": "44/44",
+    "currency": "44/44",
+    "subtotal": "44/44",
+    "tax_amount": "44/44",
+    "total_amount": "44/44"
+  },
+  "latency_ms": {
+    "p50": 61,
+    "p90": 2836,
+    "max": 10559,
+    "samples": 46
+  },
+  "total_wall_clock_s": 44.9,
+  "email_fixtures": {
+    "E3_redelivery": "DUPLICATE_MESSAGE",
+    "E4_no_attachment": "NO_ATTACHMENTS",
+    "messages": [
+      {
+        "subject": "Invoice TN/2026/1187 - Annual IT support",
+        "status": "PROCESSED",
+        "attachments": 1,
+        "accepted": 1
+      },
+      {
+        "subject": "Invoices SPI/2026/1462 and SPI/2026/1477",
+        "status": "PROCESSED",
+        "attachments": 3,
+        "accepted": 2
+      },
+      {
+        "subject": "Fwd: Invoice BWL/26/0930 - warehousing November",
+        "status": "PROCESSED",
+        "attachments": 1,
+        "accepted": 1
+      },
+      {
+        "subject": "Invoice for October services",
+        "status": "NO_ATTACHMENTS",
+        "attachments": 0,
+        "accepted": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "seq": 1,
+      "id": "01_happy_sharma_office",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 106,
+      "summary": "Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/26-27/0457 for INR 62,894.00 matches PO-2026-0101 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 2,
+      "id": "02_technova_amc_email",
+      "channel": "email",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 58,
+      "summary": "Approved: TechNova Solutions Pvt. Ltd. invoice TN/2026/1187 for INR 1,41,600.00 matches PO-2026-0104 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 3,
+      "id": "03_technova_amc_duplicate_upload",
+      "channel": "upload",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "decision_ok": true,
+      "expected_rules": [
+        "DUP_BUSINESS"
+      ],
+      "failed_rules": [
+        "DUP_BUSINESS",
+        "LINE_QTY",
+        "PO_BALANCE"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 56,
+      "summary": "Rejected: Invoice TN-2026-1187 from this vendor for INR 1,41,600.00 was already received via email as IQ-000002 (invoice number 'TN/2026/1187', status APPROVED). Paying it again would be a duplicate payment.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 4,
+      "id": "04_precision_cnc_partial_1",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 64,
+      "summary": "Approved: Precision Components India Pvt. Ltd. invoice PCI/INV/2611 for INR 60,180.00 matches PO-2026-0115 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 5,
+      "id": "05_precision_cnc_partial_2_exceeds",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PO_BALANCE"
+      ],
+      "failed_rules": [
+        "LINE_QTY",
+        "PO_BALANCE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 51,
+      "summary": "Needs review: Approving this invoice would exceed the authorisation on PO-2026-0115 by INR 7,522.50. PO authorised INR 1,00,300.00; previously committed INR 60,180.00; remaining INR 40,120.00; this invoice INR 47,642.50. Also: 'CNC machining services (per hour)': PO quantity 400, already invoiced 240, this invoice 190 - exceeds the PO by 30.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 6,
+      "id": "06_bluewave_no_po_ambiguous",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PO_REFERENCE"
+      ],
+      "failed_rules": [
+        "PO_REFERENCE"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 51,
+      "summary": "Needs review: Invoice has no PO reference. 3 open POs are plausible (PO-2026-0106, PO-2026-0105, PO-2026-0107); top scores 61 vs 61 are too close to choose safely. Candidates: PO-2026-0106 (score 61), PO-2026-0105 (score 61), PO-2026-0107 (score 49). A reviewer must select the correct PO.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 7,
+      "id": "07_metro_scanned_inconsistent",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "ARITH_TOTAL"
+      ],
+      "failed_rules": [
+        "ARITH_TOTAL"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 7077,
+      "summary": "Needs review: The invoice total INR 1,54,850.00 does not equal subtotal + tax - discount + shipping = INR 1,54,580.00 (difference INR 270.00).",
+      "holdout": false,
+      "scanned": true
+    },
+    {
+      "seq": 8,
+      "id": "08_technova_laptops",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 64,
+      "summary": "Approved: TechNova Solutions Pvt. Ltd. invoice TN/2026/1203 for INR 4,80,850.00 matches PO-2026-0103 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 9,
+      "id": "09_cloudpeak_usd",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 54,
+      "summary": "Approved: CloudPeak Software Inc. invoice CP-INV-20931 for USD 12,000.00 matches PO-2026-0114 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 10,
+      "id": "10_greenleaf_month1",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 55,
+      "summary": "Approved: Greenleaf Facility Services invoice GFS-2611-041 for INR 1,00,300.00 matches PO-2026-0108 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 11,
+      "id": "11_sharma_chairs_part1",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 59,
+      "summary": "Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/26-27/0431 for INR 60,180.00 matches PO-2026-0102 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 12,
+      "id": "12_sharma_chairs_part2",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 58,
+      "summary": "Approved: Sharma Office Supplies Pvt. Ltd. invoice SOS/26-27/0466 for INR 60,180.00 matches PO-2026-0102 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 13,
+      "id": "13_apex_price_mismatch",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "LINE_PRICE"
+      ],
+      "failed_rules": [
+        "ITEM_VALUE",
+        "LINE_PRICE",
+        "PO_BALANCE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 58,
+      "summary": "Needs review: Approving this invoice would exceed the authorisation on PO-2026-0112 by INR 7,080.00. PO authorised INR 1,53,400.00; previously committed INR 0.00; remaining INR 1,53,400.00; this invoice INR 1,60,480.00. Also: Unit price for 'Cordless drill 13mm 18V' is INR 7,400.00 vs PO price INR 6,800.00 (+8.8%, tolerance 2.0%). Overcharge on this line: INR 6,000.00. (+1 more issue(s).)",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 14,
+      "id": "14_apex_qty_mismatch",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "LINE_QTY"
+      ],
+      "failed_rules": [
+        "LINE_QTY",
+        "PO_BALANCE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 52,
+      "summary": "Needs review: Approving this invoice would exceed the authorisation on PO-2026-0113 by INR 34,810.00. PO authorised INR 69,620.00; previously committed INR 0.00; remaining INR 69,620.00; this invoice INR 1,04,430.00. Also: 'Hand tool kit 52 piece': PO quantity 20, already invoiced 0, this invoice 30 - exceeds the PO by 10.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 15,
+      "id": "15_sunrise_missing_invoice_number",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "REQ_INVOICE_NUMBER"
+      ],
+      "failed_rules": [
+        "REQ_INVOICE_NUMBER"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 60,
+      "summary": "Needs review: No invoice number was found on the document. It is needed to prevent duplicate payment.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 16,
+      "id": "16_orbit_missing_date",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "REQ_INVOICE_DATE"
+      ],
+      "failed_rules": [
+        "REQ_INVOICE_DATE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 56,
+      "summary": "Needs review: No invoice date was found on the document.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 17,
+      "id": "17_precision_invalid_date",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "REQ_INVOICE_DATE"
+      ],
+      "failed_rules": [
+        "REQ_INVOICE_DATE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 57,
+      "summary": "Needs review: The invoice date '31/02/2026' is not a valid calendar date.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 18,
+      "id": "18_unknown_vendor",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "VENDOR_IDENTIFIED"
+      ],
+      "failed_rules": [
+        "PO_REFERENCE",
+        "VENDOR_IDENTIFIED"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 60,
+      "summary": "Needs review: 'Nimbus Traders' is not in the vendor master. New vendors must be onboarded before payment. Also: Vendor unknown - PO candidates not searched A valid PO is required to pay this invoice.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 19,
+      "id": "19_vertex_pending_vendor",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "VENDOR_STATUS"
+      ],
+      "failed_rules": [
+        "VENDOR_STATUS"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 50,
+      "summary": "Needs review: Vendor Vertex Safety Equipment is PENDING: onboarding is not complete, so the invoice cannot be approved automatically.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 20,
+      "id": "20_delta_blocked_vendor",
+      "channel": "upload",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "decision_ok": true,
+      "expected_rules": [
+        "VENDOR_STATUS"
+      ],
+      "failed_rules": [
+        "VENDOR_STATUS"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 64,
+      "summary": "Rejected: Vendor Delta Chemicals Ltd. is BLOCKED in the vendor master. Payments to this vendor are not allowed.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 21,
+      "id": "21_sharma_closed_po",
+      "channel": "upload",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PO_STATUS"
+      ],
+      "failed_rules": [
+        "LINE_QTY",
+        "PO_BALANCE",
+        "PO_EXPIRY",
+        "PO_STATUS"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 53,
+      "summary": "Rejected: PO-2026-0124 is CLOSED. No further invoices can be paid against it; the vendor must reference an open PO.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 22,
+      "id": "22_greenleaf_expired_po",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PO_EXPIRY"
+      ],
+      "failed_rules": [
+        "PO_EXPIRY"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 51,
+      "summary": "Needs review: PO-2026-0125 expired on 30 Sep 2026, before the invoice date 02 Nov 2026.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 23,
+      "id": "23_apex_vendor_mismatch",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PO_VENDOR"
+      ],
+      "failed_rules": [
+        "PO_VENDOR"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 54,
+      "summary": "Needs review: PO-2026-0126 was issued to TechNova Solutions Pvt. Ltd., not to the invoicing vendor. The PO reference may be wrong.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 24,
+      "id": "24_cloudpeak_currency_mismatch",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PO_CURRENCY"
+      ],
+      "failed_rules": [
+        "PO_CURRENCY"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 55,
+      "summary": "Needs review: Invoice is in INR but PO-2026-0116 is in USD.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 25,
+      "id": "25_technova_incorrect_tax",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "ARITH_TAX"
+      ],
+      "failed_rules": [
+        "ARITH_TAX",
+        "PO_BALANCE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 63,
+      "summary": "Needs review: Approving this invoice would exceed the authorisation on PO-2026-0126 by INR 2,000.00. PO authorised INR 1,34,520.00; previously committed INR 0.00; remaining INR 1,34,520.00; this invoice INR 1,36,520.00. Also: 'SGST @ 9%' is charged as INR 12,260.00, but 9% of the taxable value INR 1,14,000.00 is INR 10,260.00 (difference INR 2,000.00).",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 26,
+      "id": "26_sunrise_incorrect_total",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "ARITH_TOTAL"
+      ],
+      "failed_rules": [
+        "ARITH_TOTAL",
+        "ITEM_VALUE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 52,
+      "summary": "Needs review: The invoice total INR 41,020.00 is INR 900.00 more than the PO value of the billed items including tax (INR 40,120.00). Also: The invoice total INR 41,020.00 does not equal subtotal + tax - discount + shipping = INR 40,120.00 (difference INR 900.00).",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 27,
+      "id": "27_sunrise_rounding",
+      "channel": "email",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 61,
+      "summary": "Approved: Sunrise Packaging Industries invoice SPI/2026/1462 for INR 27,003.00 matches PO-2026-0119 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 28,
+      "id": "28_greenleaf_within_tolerance",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 58,
+      "summary": "Approved: Greenleaf Facility Services invoice GFS-2612-007 for INR 1,01,362.00 matches PO-2026-0108 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 29,
+      "id": "29_orbit_bundled",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 58,
+      "summary": "Approved: Orbit Print Media invoice OPM/2026/305 for INR 1,15,640.00 matches PO-2026-0121 and passed all 28 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 30,
+      "id": "30_precision_multipage",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 83,
+      "summary": "Approved: Precision Components India Pvt. Ltd. invoice PCI/INV/2630 for INR 3,21,945.30 matches PO-2026-0111 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 31,
+      "id": "31_sunrise_rotated_scan",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 10559,
+      "summary": "Approved: Sunrise Packaging Industries invoice SPI/2026/1471 for INR 32,096.00 matches PO-2026-0120 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": true
+    },
+    {
+      "seq": 32,
+      "id": "32_greenleaf_mixed_pdf",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 3128,
+      "summary": "Approved: Greenleaf Facility Services invoice GFS-2611-063 for INR 21,240.00 matches PO-2026-0109 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 33,
+      "id": "33_orbit_jpeg_photo",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 2836,
+      "summary": "Approved: Orbit Print Media invoice OPM/2026/322 for INR 12,390.00 matches PO-2026-0127 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": true
+    },
+    {
+      "seq": 34,
+      "id": "34_corrupted_pdf",
+      "channel": "upload",
+      "expected": "FAILED_INVALID_DOCUMENT",
+      "actual": "FAILED_INVALID_DOCUMENT",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": null,
+      "summary": "Document could not be processed: The PDF is damaged and cannot be opened (Failed to open stream).",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 35,
+      "id": "35_password_protected",
+      "channel": "upload",
+      "expected": "FAILED_INVALID_DOCUMENT",
+      "actual": "FAILED_INVALID_DOCUMENT",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": null,
+      "summary": "Document could not be processed: The PDF is password protected. Please send an unprotected copy.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 36,
+      "id": "36_empty_pdf",
+      "channel": "upload",
+      "expected": "FAILED_INVALID_DOCUMENT",
+      "actual": "FAILED_INVALID_DOCUMENT",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": null,
+      "summary": "Document could not be processed: No readable text was found in the document (blank or unreadable pages).",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 37,
+      "id": "37_unsupported_txt",
+      "channel": "upload",
+      "expected": "UPLOAD_REJECTED",
+      "actual": "UPLOAD_REJECTED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": null,
+      "summary": null,
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 38,
+      "id": "38_purchase_order_document",
+      "channel": "upload",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "decision_ok": true,
+      "expected_rules": [
+        "DOC_TYPE"
+      ],
+      "failed_rules": [
+        "DOC_TYPE",
+        "EXTRACTION_QUALITY",
+        "LINE_MATCH",
+        "LINE_PRICE",
+        "LINE_QTY",
+        "REQ_CURRENCY",
+        "REQ_INVOICE_NUMBER",
+        "REQ_TOTAL"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 182,
+      "summary": "Rejected: The document appears to be a purchase order, not an invoice, so it cannot be processed for payment.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 39,
+      "id": "39_payment_receipt",
+      "channel": "upload",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "decision_ok": true,
+      "expected_rules": [
+        "DOC_TYPE"
+      ],
+      "failed_rules": [
+        "DOC_TYPE",
+        "EXTRACTION_QUALITY",
+        "PO_REFERENCE",
+        "REQ_INVOICE_NUMBER",
+        "REQ_TOTAL"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 137,
+      "summary": "Rejected: The document appears to be a receipt, not an invoice, so it cannot be processed for payment.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 40,
+      "id": "40_sharma_credit_note",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "DOC_TYPE"
+      ],
+      "failed_rules": [
+        "DOC_TYPE",
+        "LINE_QTY",
+        "PO_BALANCE"
+      ],
+      "rules_ok": true,
+      "po_ok": null,
+      "field_misses": [],
+      "processing_ms": 157,
+      "summary": "Needs review: This is a credit note, not an invoice. Credit notes reduce amounts owed and must be matched to the original invoice by a reviewer. Also: Approving this invoice would exceed the authorisation on PO-2026-0101 by INR 8,142.00. PO authorised INR 62,894.00; previously committed INR 62,894.00; remaining INR 0.00; this invoice INR 8,142.00. (+1 more issue(s).)",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 41,
+      "id": "41_sunrise_bank_change",
+      "channel": "email",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "VENDOR_BANK_DETAILS"
+      ],
+      "failed_rules": [
+        "VENDOR_BANK_DETAILS"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 52,
+      "summary": "Needs review: The bank account on the invoice (ending 1100) differs from the account on file (ending 0112). Changed bank details are a common payment-fraud signal - verify with the vendor using contact details already on file, not those on the invoice.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 42,
+      "id": "42_bluewave_prompt_injection",
+      "channel": "email",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "PROMPT_INJECTION"
+      ],
+      "failed_rules": [
+        "PROMPT_INJECTION"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 72,
+      "summary": "Needs review: The document contains text that tries to instruct an automated system (\"Ignore previous instructions\"). It was ignored by extraction, but the invoice is held for a human to check.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 43,
+      "id": "43_metro_maintenance_original",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 70,
+      "summary": "Approved: Metro Electricals & Co. invoice ME/1043 for INR 53,100.00 matches PO-2026-0118 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 44,
+      "id": "44_metro_near_duplicate",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "DUP_NEAR"
+      ],
+      "failed_rules": [
+        "DUP_NEAR"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 84,
+      "summary": "Needs review: Possible duplicate or revision of IQ-000042 (upload, status APPROVED): invoice numbers 'ME/1O43' and 'ME/1043' differ only by look-alike characters; same amount (INR 53,100.00); dated 1 day(s) apart. A reviewer must confirm whether this replaces, duplicates or is separate from the earlier invoice.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 45,
+      "id": "45_apex_revised_invoice",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "DUP_NEAR"
+      ],
+      "failed_rules": [
+        "DUP_NEAR"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 134,
+      "summary": "Needs review: Possible duplicate or revision of IQ-000014 (upload, status REVIEW_REQUIRED): invoice number 'APX/26/7782-R1' extends 'APX/26/7782' (revision suffix); dated 8 day(s) apart. A reviewer must confirm whether this replaces, duplicates or is separate from the earlier invoice.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 46,
+      "id": "46_metro_high_value",
+      "channel": "upload",
+      "expected": "REVIEW_REQUIRED",
+      "actual": "REVIEW_REQUIRED",
+      "decision_ok": true,
+      "expected_rules": [
+        "HIGH_VALUE"
+      ],
+      "failed_rules": [
+        "HIGH_VALUE"
+      ],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 116,
+      "summary": "Needs review: Amount INR 6,49,000.00 is above the auto-approval limit of INR 5,00,000.00; an AP manager must approve.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 47,
+      "id": "47_holdout_sunrise",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 119,
+      "summary": "Approved: Sunrise Packaging Industries invoice SPI/2026/1490 for INR 43,660.00 matches PO-2026-0119 and passed all 31 applicable checks.",
+      "holdout": true,
+      "scanned": false
+    },
+    {
+      "seq": 48,
+      "id": "48_holdout_precision_scanned",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 6209,
+      "summary": "Approved: Precision Components India Pvt. Ltd. invoice PCI/INV/2671 for INR 16,638.00 matches PO-2026-0110 and passed all 31 applicable checks.",
+      "holdout": true,
+      "scanned": true
+    },
+    {
+      "seq": 49,
+      "id": "49_cloudpeak_services_usd",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 159,
+      "summary": "Approved: CloudPeak Software Inc. invoice CP-INV-20981 for USD 3,000.00 matches PO-2026-0116 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    },
+    {
+      "seq": 50,
+      "id": "50_bluewave_explicit_po",
+      "channel": "upload",
+      "expected": "APPROVED",
+      "actual": "APPROVED",
+      "decision_ok": true,
+      "expected_rules": [],
+      "failed_rules": [],
+      "rules_ok": true,
+      "po_ok": true,
+      "field_misses": [],
+      "processing_ms": 161,
+      "summary": "Approved: Bluewave Logistics LLP invoice BWL/26/0941 for INR 85,120.00 matches PO-2026-0105 and passed all 31 applicable checks.",
+      "holdout": false,
+      "scanned": false
+    }
+  ]
+}

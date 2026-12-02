@@ -1,0 +1,9 @@
+PASS  server killed mid-run: invoice finishes after restart  killed in OCR_PROCESSING; decision REVIEW_REQUIRED
+PASS  live run visible on invoice page while processing  
+PASS  correction form is filled although the page was opened during processing  MEC/1187/26
+PASS  duplicate cannot be approved  
+PASS  corrector cannot approve own change  total 154850.00 -> 154580.00
+PASS  second manager approves; PO committed with corrected total  committed 154580.00
+PASS  reversal releases the PO amount  
+PASS  live view completes when event streaming is unavailable  
+PASS  no browser errors  
