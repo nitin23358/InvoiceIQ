@@ -81,8 +81,23 @@ if args.admin_password:
     admin = r.get("token")
     check("admin can reset the demo", call("POST", "/api/demo/reset", token=admin)[0] == 200)
 
-# The host restarts an app whose health check is slower than 5 seconds for a minute: watch it while documents are processed
-latency: list[float] = []
+# Render counts a health check as failed after 5 seconds and restarts the app once they have failed for 60 seconds in a
+# row. One slow answer on 0.1 CPU is harmless, so measure the longest unbroken slow period while documents are processed.
+SLOW_CHECK, RESTART_AFTER = 5, 60
+checks: list[tuple[float, float, bool]] = []  # started, finished, answered in time
+
+
+def longest_slow_period(results: list[tuple[float, float, bool]]) -> float:
+    longest, since = 0.0, None
+    for started, finished, in_time in results:
+        if in_time:
+            since = None
+            continue
+        since = started if since is None else since
+        longest = max(longest, finished - since)
+    return longest
+
+
 watching = threading.Event()
 
 
@@ -93,10 +108,11 @@ def watch():
             ok = call("GET", "/api/health", timeout=30)[0] == 200
         except OSError:
             ok = False
-        latency.append(time.time() - t if ok else 30.0)
+        checks.append((t, time.time(), ok and time.time() - t < SLOW_CHECK))
 
 
-threading.Thread(target=watch, daemon=True).start()
+watcher = threading.Thread(target=watch, daemon=True)
+watcher.start()
 
 SCENARIOS = [("01_happy_sharma_office", "APPROVED"), ("E1", "APPROVED"), ("03_technova_amc_duplicate_upload", "REJECTED"),
              ("04_precision_cnc_partial_1", "APPROVED"), ("05_precision_cnc_partial_2_exceeds", "REVIEW_REQUIRED"),
@@ -119,8 +135,12 @@ for sid, expected in SCENARIOS:
     check(f"{sid} -> {expected}", inv.get("decision") == expected, f"{inv.get('decision')} in {time.time() - t:.1f}s")
 
 watching.set()
-if latency:
-    check("health check stays under 5 s while processing", max(latency) < 5, f"slowest {max(latency):.1f}s of {len(latency)}")
+watcher.join(35)  # let a health check that is still waiting be counted
+if checks:
+    slow = longest_slow_period(checks)
+    check(f"health checks never fail for {RESTART_AFTER} s in a row", slow < RESTART_AFTER,
+          f"slowest {max(f - s for s, f, _ in checks):.1f}s, {sum(not ok for *_, ok in checks)} of {len(checks)} over "
+          f"{SLOW_CHECK}s, longest slow period {slow:.0f}s")
 
 _, inv_list = call("GET", "/api/runs?limit=1", token=token)
 code, stream = call("GET", f"/api/runs/{inv_list[0]['id']}/stream?token={token}")
