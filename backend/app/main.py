@@ -45,6 +45,10 @@ async def lifespan(app: FastAPI):
     _setup_logging()
     s = get_settings()
     init_db()
+    if s.ocr_preload:
+        from .extraction.text import preload_ocr
+
+        preload_ocr()
     if s.worker_in_process:
         worker = Worker()
         worker.start()

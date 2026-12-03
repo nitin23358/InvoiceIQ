@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, Check, ChevronDown, ChevronRight, CircleDashed, Loader2, MinusCircle, RotateCcw, X } from 'lucide-react'
-import { api, withToken, type Run, type WorkflowEvent } from '../api'
+import { ApiError, api, withToken, type Run, type WorkflowEvent } from '../api'
 import { Badge, cx, fmtDateTime, fmtMs, severityTone, titleCase } from './ui'
 
 export const STAGES = [
@@ -31,8 +31,10 @@ export function useRunStream(runId: number | null | undefined) {
   const [events, setEvents] = useState<WorkflowEvent[]>([])
   const [run, setRun] = useState<Run | null>(null)
   const [live, setLive] = useState(false)
+  const [lost, setLost] = useState(false)
   useEffect(() => {
     if (!runId) return
+    setLost(false)
     setEvents([])
     setRun(null)
     const es = new EventSource(withToken(`/api/runs/${runId}/stream`))
@@ -45,7 +47,12 @@ export function useRunStream(runId: number | null | undefined) {
         setEvents(r.events); setRun(r)
         if (r.status === 'COMPLETED' || r.status === 'FAILED') setLive(false)
         else timer = window.setTimeout(poll, 1000)
-      }).catch(() => { if (!stopped) timer = window.setTimeout(poll, 2000) })
+      }).catch((e) => {
+        if (stopped) return
+        // The run is gone: the demo was reset, or a host without a persistent disk restarted
+        if (e instanceof ApiError && e.status === 404) { setLive(false); setLost(true) }
+        else timer = window.setTimeout(poll, 2000)
+      })
     }
     setLive(true)
     es.addEventListener('stage', (e) => {
@@ -64,7 +71,7 @@ export function useRunStream(runId: number | null | undefined) {
     }
     return () => { stopped = true; window.clearTimeout(timer); es.close() }
   }, [runId])
-  return { events, run, live }
+  return { events, run, live, lost }
 }
 
 function deriveStages(events: WorkflowEvent[]) {
@@ -84,7 +91,7 @@ function deriveStages(events: WorkflowEvent[]) {
 }
 
 export function LiveRun({ runId, compact = false, onFinished }: { runId: number; compact?: boolean; onFinished?: (run: Run) => void }) {
-  const { events, run, live } = useRunStream(runId)
+  const { events, run, live, lost } = useRunStream(runId)
   const { m, failedEv } = useMemo(() => deriveStages(events), [events])
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const notified = useRef(false)
@@ -100,6 +107,11 @@ export function LiveRun({ runId, compact = false, onFinished }: { runId: number;
   const elapsed = first && last ? new Date(last + 'Z').getTime() - new Date(first + 'Z').getTime() : null
   const decision = (events.find((e) => e.stage === 'DECISION_GENERATION' && e.status === 'COMPLETED')?.data as { decision?: string } | null)?.decision
 
+  if (lost) return (
+    <p className="rounded bg-amber-50 px-3 py-2 text-sm text-amber-800">
+      This run no longer exists: the demo data was reset or the server restarted. Please submit the document again.
+    </p>
+  )
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">

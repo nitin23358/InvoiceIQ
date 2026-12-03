@@ -71,7 +71,7 @@ The sign-in page offers the manager, clerk and read-only accounts. With `ADMIN_P
 - **Data is temporary.** There is no persistent disk: the database is created and seeded again after every deploy, restart or sleep. To keep data, use a paid plan with a disk mounted at `/app/backend/data` (the mount must be writable for user id 10001).
 - **Sleep.** The service stops after 15 minutes without traffic; the next visit takes a minute or more.
 - **CPU.** 0.1 CPU makes scanned documents slow (minutes, not seconds). Digital PDFs stay quick.
-- **Memory.** 512 MB. The image sets `OCR_THREADS=1`, `OCR_DET_MAX_SIDE=1280`, `WORKER_THREADS=1` and `MAX_IMAGE_MEGAPIXELS=25`. Text detection runs on a smaller copy of the page; reading still uses full resolution. Result with these settings: 50/50 evaluation decisions and 59/59 random scans fully correct (seeds 777 and 2027).
+- **Memory.** 512 MB. The image sets `OCR_THREADS=1`, `OCR_DET_MAX_SIDE=1280`, `OCR_STRIPS=3` (a page is read in three strips), `OCR_PRELOAD=true`, `WORKER_THREADS=1` and `MAX_IMAGE_MEGAPIXELS=25`. Text detection runs on a smaller copy of the page; reading still uses full resolution. Result with these settings: 50/50 evaluation decisions and 59/59 random scans fully correct (seeds 777 and 2027).
 - **Email.** Outbound SMTP ports are blocked.
 
 ## Other hosts

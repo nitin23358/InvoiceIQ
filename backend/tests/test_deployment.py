@@ -51,3 +51,29 @@ def test_ocr_memory_settings_reach_the_engine(monkeypatch, threads, side, expect
     monkeypatch.setattr(get_settings(), "ocr_det_max_side", side)
     T._get_ocr()
     assert seen == [expected]
+
+
+def test_pages_are_split_between_text_lines():
+    import numpy as np
+
+    page = np.full((1200, 400), 255, np.uint8)
+    for y in range(20, 1180, 40):  # 24-pixel text lines with 16-pixel gaps
+        page[y:y + 24, 50:350] = 0
+    cuts = T._split_rows(page, 3)
+    assert cuts[0] == 0 and cuts[-1] == 1200 and len(cuts) == 4
+    for c in cuts[1:-1]:
+        assert (page[c - 2:c + 2] == 255).all()
+
+
+def test_scan_read_in_strips_gives_the_same_decision_data(monkeypatch):
+    from .conftest import DATA
+
+    monkeypatch.setattr(get_settings(), "ocr_det_max_side", 1280)
+    monkeypatch.setattr(get_settings(), "ocr_strips", 3)
+    monkeypatch.setattr(T, "_ocr_engine", None)
+    doc = T.extract_text((DATA / "invoices" / "07_metro_scanned_inconsistent.pdf").read_bytes(), "application/pdf")
+    T._ocr_engine = None
+    for expected in ("MEC/1187/26", "PO-2026-0117", "1,54,850.00"):
+        assert expected in doc.text
+    ys = [r.bbox[1] for r in doc.rows]
+    assert ys == sorted(ys) and max(ys) <= 1  # positions are page positions, not strip positions

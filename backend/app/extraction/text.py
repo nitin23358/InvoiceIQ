@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 import fitz  # PyMuPDF
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 from ..config import get_settings
 
@@ -190,10 +190,52 @@ def _get_ocr():
     return _ocr_engine
 
 
+def preload_ocr() -> None:
+    """Load the OCR models now. On a small server, loading them during the first scan blocks the web requests for seconds."""
+    img = Image.new("L", (640, 320), 255)
+    ImageDraw.Draw(img).text((40, 130), "INVOICE 12345", fill=0, font_size=48)
+    try:
+        _run_ocr(img, use_cls=False)
+    except OCRUnavailableError:
+        log.exception("OCR could not be preloaded; scans will fail until this is fixed")
+
+
+def _split_rows(gray: np.ndarray, parts: int) -> list[int]:
+    """Row positions that cut a page into ``parts`` strips, moved to the emptiest row nearby so that no text line is cut."""
+    h = gray.shape[0]
+    ink = (gray < 160).sum(axis=1)
+    ink = np.convolve(ink, np.ones(5), mode="same")  # prefer the middle of a gap to its edge
+    cuts = [0]
+    for i in range(1, parts):
+        mid, reach = h * i // parts, h // (parts * 4)
+        window = ink[mid - reach:mid + reach]
+        best = np.flatnonzero(window == window.min())
+        cuts.append(mid - reach + int(best[np.argmin(np.abs(best - reach))]))
+    return [*cuts, h]
+
+
 def _run_ocr(img: Image.Image, use_cls: bool = True) -> list[Segment]:
+    """OCR one page. With OCR_STRIPS the page is read in horizontal strips: same resolution, a fraction of the peak memory."""
+    s = get_settings()
+    if s.ocr_strips <= 1 or not s.ocr_det_max_side or img.height < 800:
+        return _ocr_array(np.array(img.convert("RGB")), use_cls)
+    scale = min(1.0, s.ocr_det_max_side / max(img.size))
+    cuts = _split_rows(np.array(img.convert("L")), s.ocr_strips)
+    segs: list[Segment] = []
+    for top, bottom in zip(cuts, cuts[1:]):
+        strip = img.crop((0, top, img.width, bottom))
+        for sg in _ocr_array(np.array(strip.convert("RGB")), use_cls, det_side=int(max(strip.size) * scale)):
+            sg.y0 += top
+            sg.y1 += top
+            segs.append(sg)
+    return segs
+
+
+def _ocr_array(arr: np.ndarray, use_cls: bool, det_side: int | None = None) -> list[Segment]:
     engine = _get_ocr()
-    arr = np.array(img.convert("RGB"))
     with _ocr_lock:
+        if side := det_side or get_settings().ocr_det_max_side:
+            engine._load_det_model().limit_side_len = side
         try:
             res = engine(arr, use_cls=use_cls)
         except Exception as exc:

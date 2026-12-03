@@ -41,6 +41,8 @@ class Settings(BaseSettings):
     # Small servers (e.g. 512 MB RAM): 0 keeps the OCR engine's own defaults; the Docker image sets both.
     ocr_threads: int = 0
     ocr_det_max_side: int = 0  # text *detection* runs on a page shrunk to this many pixels; reading uses full resolution
+    ocr_strips: int = 1  # with ocr_det_max_side: read a page in this many horizontal strips to lower the memory peak
+    ocr_preload: bool = False  # load the OCR models at start-up instead of during the first scan
 
     # --- worker ---
     worker_in_process: bool = True
