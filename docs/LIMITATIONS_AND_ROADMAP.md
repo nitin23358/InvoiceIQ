@@ -7,7 +7,7 @@
 | 1 | Accuracy evidence is on **synthetic** documents; most come from the templates the parser was built against | Real invoices will be messier | Hold-out and randomised evaluations reported separately; arithmetic and required-field rules route misses to review |
 | 2 | **Claude extraction not exercised against the live API** (no key) | LLM path unproven in production | Mock-tested (request shape, grounding, invalid output, timeout degradation); app works fully without it |
 | 3 | **No real mailbox provider tried** (no credentials) | Provider specifics (Gmail app password, folders) unproven | Client tested end to end against a local TLS IMAP server |
-| 4 | **Docker build and cloud deployment not verified** (no Docker on dev machine) | No live URL yet | Dockerfile, compose and hosting steps written; local one-command start verified |
+| 4 | **Live demo runs on a free server** (512 MB, 0.1 CPU, no disk) | Data is erased on every restart or idle period; scans take 1–2 minutes | Docker image checked under the same limits in CI; a paid plan with a disk keeps data (DEPLOYMENT.md) |
 | 5 | No Alembic migrations; PostgreSQL untested | Schema changes need a manual migration | Portable schema (scaled integers); documented |
 | 6 | OCR serialised per process (~8–20 pages/min) | Scanned-heavy volume needs more processes | Worker can run as separate processes; scaling plan |
 | 7 | Two-way match only (no goods receipt) | Can't confirm delivery | Quantity checks against cumulative invoiced quantities |
@@ -23,7 +23,7 @@
 **Next 2 weeks**
 - Enable Claude extraction, gated by quality: call only when layout-parser quality < threshold or fields conflict; prompt caching.
 - Alembic migrations + PostgreSQL + `SKIP LOCKED` job claims; separate worker deployment.
-- Verify IMAP against a real test mailbox; deploy to Render/Fly with a persistent volume.
+- Verify IMAP against a real test mailbox; move the live demo to a plan with a persistent volume.
 
 **Next quarter**
 - Three-way match (goods receipt notes) and service-entry sheets.

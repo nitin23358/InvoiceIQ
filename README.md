@@ -8,6 +8,14 @@ InvoiceIQ takes a vendor invoice (upload, email or API), reads it (native text o
 
 ![Invoice detail: cumulative PO overrun](docs/screenshots/06_detail_cumulative.png)
 
+## Live demo
+**https://invoiceiq-72ah.onrender.com** · sign in as **manager@invoiceiq.demo / Manager@123**
+
+1. Open **Demo center** and run a scenario, or download a PDF from [`sample_invoice/`](sample_invoice) and drop it onto **Process invoices**.
+2. Open the invoice to see the extracted data, the rule checks and the reason for the decision.
+
+It runs on a free server: the first load can take about a minute, normal PDFs take a few seconds and scans 1–2 minutes. The server has no permanent storage, so it **starts empty** after every restart or idle period.
+
 ## The business problem
 AP clerks open each PDF, find the PO in a spreadsheet, check the numbers and decide. Invoices vary by vendor (clean PDFs, scans, bundled lines, missing data), and errors are expensive: duplicate payments, over-billing across partial invoices, changed bank details. InvoiceIQ automates the clean majority and routes the risky minority to people, with the reason, the numbers and the evidence.
 
@@ -49,7 +57,7 @@ Around the pipeline: a review queue (correct data, select PO, notes, approve/rej
 Plus 27 automated regression scenarios: closed/expired PO, vendor/currency mismatch, price/quantity variance, wrong tax, rounding, tolerance, bundled lines, multi-page, rotated/mixed/JPEG scans, corrupt/encrypted/blank files, credit notes, bank change, prompt injection, near-duplicates, revisions, high value, email edge cases. See [docs/EDGE_CASES.md](docs/EDGE_CASES.md).
 
 ## Results (actual runs, 2026-12-02)
-- **171 / 171** automated tests pass (`cd backend && python -m pytest`).
+- **177 / 177** automated tests pass (`cd backend && python -m pytest`; GitHub Actions, 2026-12-03).
 - **50 / 50** correct decisions on the 50-document ground-truth set, **0 false auto-approvals**, PO match 39/39, duplicate precision and recall 1.0 (`python scripts/evaluate.py`).
 - Randomised decision test: 1,000 invoices with injected billing errors on 4 concurrent workers, **0 unsafe approvals, 0 ledger violations** (`python scripts/decision_fuzz.py`).
 - Live check: server killed mid-run and restarted, four-eyes approval, reversal (`python scripts/live_check.py`).
@@ -91,4 +99,6 @@ scripts/       evaluate.py, eval_extraction.py, robustness_eval.py, benchmark.py
 | [LIMITATIONS_AND_ROADMAP](docs/LIMITATIONS_AND_ROADMAP.md) · [PROJECT_STATUS](PROJECT_STATUS.md) | What's not done or not verified, and what's next |
 
 ## Not verified (stated plainly)
-A real IMAP provider (the client is tested against a local TLS server), live Claude API calls, Docker build / cloud deployment, PostgreSQL, live SMTP. Each is implemented or configured but untested here because credentials or tools were unavailable. All data is synthetic, and approval never executes a payment.
+A real IMAP provider (the client is tested against a local TLS server), live Claude API calls, PostgreSQL, live SMTP. Each is implemented or configured but untested here because credentials or tools were unavailable. All data is synthetic, and approval never executes a payment.
+
+The Docker image is built and checked end to end in GitHub Actions with the free plan's limits (512 MB memory, 0.1 CPU), and the live demo runs from it on Render (`python scripts/deploy_check.py <url>`).

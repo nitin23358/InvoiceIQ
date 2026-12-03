@@ -13,7 +13,7 @@ Timeline: 7-day case study. Priorities: P0 (must-have) before P1 (differentiator
 | 7. Live view & dashboard | SSE over persisted events; React UI | Browser smoke test, no console errors | ✅ 19 screenshots, 0 errors |
 | 8. Email & review | IMAP poller + .eml path; review queue, corrections, PO selection, exceptions; vendor comms | Email and review tests | ✅ (IMAP not verified with a real mailbox) |
 | 9. Regression & security | 27 regression cases, RBAC, upload hardening, injection defence, concurrency, recovery | 171 tests pass; audits clean | ✅ TEST_REPORT, SECURITY |
-| 10. Deployment, performance, docs | Docker/compose/CI, benchmark, README, documentation | One-command start; demo data resettable | ✅ local; ⚠ Docker/cloud not verified |
+| 10. Deployment, performance, docs | Docker/compose/CI, benchmark, README, documentation | One-command start; demo data resettable | ✅ local, Docker image (CI) and live demo (Render) |
 
 ## Per-phase loop used
 Define criteria → implement → run tests/evaluation → inspect actual outputs (screenshots, event logs) → fix defects → re-run → update docs. The evaluation-driven fixes are listed in TEST_REPORT §2.

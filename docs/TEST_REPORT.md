@@ -74,6 +74,6 @@ Playwright (Chromium) against the running server: login through the UI, run the 
 
 - **Real IMAP mailbox**: no credentials available. The IMAP poller code is written, but only the shared ingestion function was exercised (through `.eml` fixtures).
 - **Live Claude API**: no key available. Request construction, response parsing, grounding and degradation are tested with a mocked client only.
-- **Docker image build and cloud deployment**: Docker is not installed on the development machine. The Dockerfile and compose file are untested.
+- **docker-compose**: Docker is not installed on the development machine, so the compose file is untested. The Docker image itself is built and checked end to end in GitHub Actions, and it runs the live demo on Render.
 - **PostgreSQL**: design target only.
 - **SMTP live sending**: sandbox mode only.

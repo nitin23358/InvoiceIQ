@@ -34,7 +34,6 @@ _Last updated: 2026-12-02_
 |---|---|---|
 | Real IMAP mailbox | No test-mailbox credentials (client tested against a local TLS IMAP server) | Create a Gmail test account + app password; set `IMAP_*` (DEPLOYMENT.md) |
 | Live Claude extraction | No `ANTHROPIC_API_KEY` | Set the key; run `scripts/evaluate.py` and compare |
-| Live URL | Docker not installed locally; no hosting account | Deploy the Dockerfile to Render/Fly with a volume |
 | Alembic migrations / PostgreSQL | Out of time-box | Roadmap |
 
 ## Known issues
